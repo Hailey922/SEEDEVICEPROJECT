@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -113,7 +113,7 @@ section.wrap{padding-block:46px}
 
 .hire{display:grid;gap:12px;margin:18px 0 8px}.hire p{font-size:var(--t4);max-width:640px}
 .team{margin:30px 0 6px;color:var(--blue);font-size:var(--t4)}.job{display:grid;grid-template-columns:minmax(0,1fr) 90px 160px;gap:18px;align-items:center;min-height:62px;padding-block:10px;border-bottom:1px solid var(--line)}.job h4{margin:0;color:var(--ink);font-size:var(--t4);font-weight:600;line-height:1.3}.job:hover h4,.job:hover .go{color:var(--blue)}.go{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--ink);font-weight:600;font-size:var(--t5);white-space:nowrap}
-.join{position:relative;overflow:hidden;border-radius:2px;min-height:270px;padding:38px clamp(26px,calc(4*var(--vw)),56px);background:#b4cff1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}.join::before{content:"";position:absolute;right:0;top:0;bottom:0;width:690px;background:url(img/join.jpg) right center/100% auto;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}.join>*{position:relative}.join p{color:#0b46b0;font-weight:600}.join h2{max-width:270px;font-size:var(--t2);margin-bottom:8px}
+.join{position:relative;overflow:hidden;border-radius:2px;min-height:270px;padding:38px clamp(26px,calc(4*var(--vw)),56px);background:#b4cff1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}.join::before{content:"";position:absolute;right:0;top:0;bottom:0;width:690px;background:url(img/dark-join.jpg) right center/100% auto;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}.join>*{position:relative}.join p{color:#0b46b0;font-weight:600}.join h2{max-width:270px;font-size:var(--t2);margin-bottom:8px}
 @media(max-width:699px){.join{justify-content:flex-start;padding-bottom:min(calc(42*var(--vw)),330px)}.join::before{width:100%;top:auto;height:min(calc(39*var(--vw)),320px);background-size:cover;-webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%)}}
 @media(max-width:640px){.job{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.job h4{grid-column:1/-1}}
 
@@ -154,37 +154,11 @@ dialog{border:0;border-radius:2px;padding:24px;width:min(620px,calc(100% - 32px)
 footer{margin-top:0!important;scroll-snap-align:end}
 .dark{background:var(--night);color:#c3d0e8}.dark h1,.dark h2,.dark h3{color:#fff}
 .dark :focus-visible{outline-color:var(--sky)}
-.duo{min-height:var(--full);scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.duo>.words{padding:clamp(28px,calc(5*var(--vh)),64px) clamp(24px,calc(4*var(--vw)),64px) clamp(28px,calc(5*var(--vh)),64px) max(var(--side),calc((calc(100*var(--vw)) - 1360px)/2 + var(--side)));display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,calc(3*var(--vh)),30px)}
-.duo p{font-size:var(--t3);line-height:1.45;max-width:32em}.duo .row{margin-top:6px}
-.duo>img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
-.wipe{position:relative;overflow:hidden;background:#000;--x:50%;min-height:300px}
-.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.wipe img+img{clip-path:inset(0 0 0 var(--x))}
-.wipe i{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.5px;background:var(--sky);pointer-events:none}
-.wipe i::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;transform:translate(-50%,-50%);background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1f4d' stroke-width='2'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/24px no-repeat}
-.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.wipe:has(:focus-visible){outline:3px solid var(--sky);outline-offset:-3px}
-.wipe span{position:absolute;top:20px;padding:5px 12px;background:var(--navy);color:#fff;font-size:var(--t5);pointer-events:none}.wipe span:nth-of-type(1){left:20px}.wipe span:nth-of-type(2){right:20px}
-.goal{background:var(--navy);color:#cfdbf0}.goal h2{font-size:var(--t1);line-height:1.04;letter-spacing:-.035em;color:#fff;max-width:17em}
-.goal h2{font-size:var(--t1)}
-.goal .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:24px 64px;align-items:end;margin-top:clamp(28px,calc(7*var(--vh)),80px);padding-top:28px;border-top:1px solid #39548c}
-.belief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 64px}.belief .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,calc(6*var(--vh)),64px) 64px}
-.belief .grid>div{border-top:2px solid var(--navy);padding-top:18px}.belief .ico{display:none}.belief h3{margin-bottom:8px}
-.trust .logos{margin:28px 0 clamp(36px,calc(8*var(--vh)),88px);gap:56px}.trust .logos img{height:44px;width:auto}
-.trust .awards{text-align:left;gap:0 40px;margin-top:28px}.trust .awards>div{border-top:2px solid var(--navy);padding-top:22px}.trust .awards img{margin:0 0 18px}.trust .awards i{font-style:normal;display:block;margin-top:4px;font-size:var(--t5)}
-@media(max-width:699px){.duo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(300px,1fr)}.duo>.words{padding-inline:var(--side)}.goal .cols,.belief,.belief .grid{grid-template-columns:minmax(0,1fr)}.belief .grid{gap:24px}.goal .btn{justify-self:start}.trust .awards{gap:28px 20px}}
 
 .tech.screen .wrap{padding-block:0}.tech .clip video{max-height:calc(var(--full) - var(--foot) - 150px);object-fit:contain;background:#000}
 
 /* ---------- applications ---------- */
-.open{min-height:var(--full);scroll-snap-align:start;display:flex;flex-direction:column}
-.open .wrap{width:100%;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-block:clamp(26px,calc(5*var(--vh)),56px)}
-.open .wrap p,.tech p:not(.tag){font-size:var(--t3)!important}.tech .wrap{gap:50px}
-.strips{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;min-height:300px}
-.strips a{position:relative;display:flex;flex-direction:column;color:#fff;background:#000}
-.strips .clip{flex:1;min-height:0}.strips .clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .2s}.strips a:hover video{opacity:1}.strips a:last-child video{object-position:16% 50%}.strips a:nth-child(3) video{object-position:100% 50%}
-.strips b{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--t3);font-weight:600;padding:18px 20px;background:var(--night);border-top:3px solid var(--blue)}.strips a:hover b{border-color:var(--sky)}
+.tech p:not(.tag){font-size:var(--t3)!important}.tech .wrap{gap:50px}
 .use{border-top:1px solid #1b294a}
 .use>.wrap{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(32px,calc(5*var(--vw)),80px);align-items:center}
 .use h2+p{margin-top:8px}
@@ -199,24 +173,8 @@ footer{margin-top:0!important;scroll-snap-align:end}
 .under{display:flex;gap:20px;align-items:center;min-height:64px;margin-top:12px}.show figcaption{font-size:var(--t5);flex:1}
 .thumbs{display:flex;gap:8px}.thumbs button{width:88px;height:56px;padding:0;border:2px solid transparent;background:#000;opacity:.6}.thumbs button:hover{opacity:1}.thumbs button[aria-pressed=true]{border-color:var(--sky);opacity:1}.thumbs img{width:100%;height:100%;object-fit:cover}
 .use.ask>.wrap{grid-template-columns:minmax(0,1fr);gap:28px;justify-items:start}.ask h2{max-width:20em}
-@media(max-width:699px){.open .wrap,.use>.wrap{grid-template-columns:minmax(0,1fr)}.strips{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,1fr)}.strips b{padding:12px 14px}.use .show{grid-row:1}.stage{height:auto;min-height:0;aspect-ratio:4/3}}
+@media(max-width:699px){.use>.wrap{grid-template-columns:minmax(0,1fr)}.use .show{grid-row:1}.stage{height:auto;min-height:0;aspect-ratio:4/3}}
 
-/* ---------- blog: one post per screen ---------- */
-.shelf{--bar:160px;min-height:var(--bar);scroll-snap-align:start;display:flex;align-items:center;gap:14px}.shelf h1{margin-right:auto}
-.shelf h1{max-width:14em}
-.shelf select,.shelf .find{height:46px;border:1px solid #aebbd1;border-radius:2px;background:#fff;color:var(--ink);font:inherit;padding:0 14px;margin:0;flex:0 1 250px}
-.story{min-height:var(--full);scroll-snap-align:start;border-top:1px solid var(--line);display:grid;align-items:center}
-.story:first-child{min-height:calc(var(--full) - 160px);scroll-snap-align:none}
-.story a{width:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(32px,calc(5*var(--vw)),80px);align-items:center;padding-block:clamp(24px,calc(4*var(--vh)),48px)}
-.story img{width:100%;height:auto;aspect-ratio:16/10;max-height:calc(var(--full) - 180px);object-fit:cover;background:var(--pale)}.story .logo-pic{object-fit:contain;background:#fff}
-.story:first-child img{max-height:calc(var(--full) - 160px - 60px)}.story .txt{display:grid;gap:18px}.story .when{font-size:var(--t5);display:flex;gap:20px}.story .when b{color:var(--blue);font-weight:600}
-.story .txt>p:not(.when){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.more{font-size:var(--t5);font-weight:600;color:var(--blue);border-bottom:2px solid var(--sky);justify-self:start;padding-bottom:3px}.story a:hover .more{border-color:var(--navy);color:var(--navy)}
-.next{border-top:1px solid var(--line);padding-block:32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-@media(max-width:699px){.story a{grid-template-columns:minmax(0,1fr);align-content:center}.shelf{flex-wrap:wrap;padding-block:20px}.shelf h1{flex:1 0 100%}.shelf select,.shelf .find{flex:1 1 130px}.story:first-child{min-height:0}}
-.home-apps{align-content:center}.home-apps .app video,.home-apps .app img{aspect-ratio:auto;height:min(calc(52*var(--vh)),440px)}@media(max-width:699px){.home-apps .app video,.home-apps .app img{height:220px}}
-.home-say{background:var(--navy)}.home-say p{color:#fff;font-size:var(--t2);line-height:1.3;letter-spacing:-.015em;max-width:27em;text-wrap:pretty}
-@media(max-width:699px){.home-say p{font-size:var(--t3)}}
 
 /* ---------- header, News, Careers and footer: the original design, in the shared font and five sizes ---------- */
 .asis{--navy:#0b1f4d;--ink:#0a1433;--text:#3b4357;--blue:#1668f0;--line:#dde3ee;--pale:#eef4fd;color:var(--text)}
@@ -379,7 +337,7 @@ header.asis .btn .arr{display:none}
 .asis .job:hover h4,.asis .job:hover .go{color:var(--blue)}
 .asis .go{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--ink);font-weight:600;font-size:var(--t5);white-space:nowrap}
 .asis .join{position:relative;overflow:hidden;border-radius:16px;min-height:270px;padding:38px clamp(26px,calc(4*var(--vw)),56px);background:#b4cff1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
-.asis .join::before{content:"";position:absolute;right:0;top:0;bottom:0;width:690px;background:url(img/join.jpg) right center/100% auto;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
+.asis .join::before{content:"";position:absolute;right:0;top:0;bottom:0;width:690px;background:url(img/dark-join.jpg) right center/100% auto;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
 .asis .join>*{position:relative}
 .asis .join p{color:#0b46b0;font-weight:600}
 .asis .join h2{max-width:270px;font-size:var(--t2);margin-bottom:8px}
@@ -499,14 +457,28 @@ header.asis .btn .arr{display:none}
 .night footer.asis{background:var(--night);border-color:#1c2736;color:#aab6c8}.night footer .social a{background:#17233a}.night footer .social a:hover{background:var(--blue)}
 .dark{color:#b9c3d2}
 .night .tech{background:var(--night)}
+/* the dark palette on every other page */
+.night,.night .asis{color-scheme:dark;--ink:#fff;--text:#b9c3d2;--blue:#6aa9e4;--line:#1f2b3b;--pale:#101a29}
+.night .btn,.night .asis .btn{background:none;border:1px solid #c6cfdb;color:#fff}.night .btn:hover,.night .asis .btn:hover{background:#fff;color:#0b1f4d}
+.night .hero{background:var(--night)}
+.night .asis .chip,.night .find,.night .asis .find{background:none;border-color:#3a475b;color:#fff}.night .asis .chip:hover{background:var(--pale)}.night .asis .chip[aria-pressed=true]{background:#fff;border-color:#fff;color:#0b1f4d}
+.night .logos img{background:#fff;padding:8px 14px;box-sizing:content-box}.night .awards img{width:100%;height:72px;background:#fff;padding:6px 10px}
+.night .asis .plain .chip{border-color:transparent}.night .asis .plain .chip[aria-pressed=true]{border-color:#fff}
+.night .asis .lead{background:#0a1424}.night .asis .lead::after{background:linear-gradient(#0a142400 12%,#0a1424d9 40%,#0a1424 57%)}
+.night .lead .kind{background:#2751a0}.night .asis .ico{stroke:#e4eaf3}
+.night .asis .mission{background:#081226;border:1px solid var(--line)}.night .asis .mission h2{text-shadow:0 1px 14px #081226}
+.night .asis .join{background:#0e1a2c}.night .asis .join p{color:var(--blue)}
+.night .write .in{background:#0a121e;border-color:#3a475b;color:#fff}.night .write .in[aria-invalid=true]{border-color:#ff9b92}.night .err,.night #files button{color:#ff9b92}.night .drop{border-color:#3a475b}
+.night .hint,.night .turn small,.night .read figcaption,.night #hits small{color:#93a0b4}.night .art .tags span{background:#17233a}
+.night dialog{background:#0b1420;box-shadow:0 20px 60px #000}.night dialog::backdrop{background:#000a}
 .kick{display:flex;align-items:center;gap:18px;color:#e4eaf3;font-size:var(--t5);letter-spacing:.18em;text-transform:uppercase;line-height:1.3}.kick::before{content:"";width:44px;height:2px;background:var(--mid);flex:none}
 .box{display:inline-flex;align-items:center;gap:16px;min-height:50px;padding:0 26px;border:1px solid #c6cfdb;color:#fff;font-weight:600}.box:hover{background:#fff;color:var(--navy)}
 .go-to{display:inline-flex;align-items:center;gap:14px;color:#fff;font-weight:600;border-bottom:1px solid #c6cfdb;padding:6px 0;justify-self:start}.go-to:hover{color:var(--sky);border-color:var(--sky)}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .lead-in,.wafer,.top{position:relative;overflow:hidden}.lead-in>.wrap,.wafer>.wrap,.top>.wrap{position:relative;width:100%}
-.back{position:absolute;object-fit:cover;pointer-events:none}
+.scene{position:absolute;object-fit:cover;pointer-events:none}
 .lead-in{padding-block:clamp(20px,calc(3*var(--vh)),40px);align-content:stretch}
-.lead-in>.back{right:0;top:0;width:78%;height:88%;object-position:62% 50%;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 48%),linear-gradient(#000 62%,transparent);mask:linear-gradient(90deg,transparent 4%,#000 48%),linear-gradient(#000 62%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lead-in>.scene{right:0;top:0;width:78%;height:88%;object-position:62% 50%;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 48%),linear-gradient(#000 62%,transparent);mask:linear-gradient(90deg,transparent 4%,#000 48%),linear-gradient(#000 62%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .lead-in>.wrap{display:grid;grid-template-rows:1fr auto auto}
 .intro{align-self:center;display:grid;gap:18px;max-width:620px}.intro>p:not(.kick){font-size:var(--t3);max-width:25em}.intro .row{gap:20px 44px;align-items:center;margin-top:8px}.intro h1 i{font-style:normal;color:#7f8ba0}
 .cue{justify-self:center;font-size:var(--t5);letter-spacing:.12em;text-transform:uppercase;color:#e4eaf3;display:grid;justify-items:center;gap:8px;line-height:1.2}.cue::after{content:"";width:1px;height:24px;background:#c6cfdb}
@@ -514,23 +486,23 @@ header.asis .btn .arr{display:none}
 /* two bands share one window exactly */
 .pair{min-height:var(--full);scroll-snap-align:start;display:grid;grid-template-rows:repeat(2,minmax(0,1fr))}.pair>*{border-top:1px solid #1c2736;display:grid;align-items:center;min-height:calc(var(--full)/2)}
 .pair.end{min-height:calc(var(--full) - var(--foot));grid-template-rows:auto minmax(120px,1fr)}.pair.end .all{min-height:0}
-.wafer>.back{left:0;top:0;width:56%;height:100%;transform:scaleX(-1);object-position:88% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
+.wafer>.scene{left:0;top:0;width:56%;height:100%;transform:scaleX(-1);object-position:88% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
 .wafer .wrap>div{margin-left:56%;display:grid;gap:14px;justify-items:start}.wafer h2{font-size:var(--t1);line-height:1.02;letter-spacing:-.035em}
 .across .wrap{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center;padding-block:24px}.across .kick{margin-bottom:14px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.tiles .pic{display:block;height:calc(var(--full)/2 - 110px);max-height:260px;background:#000;overflow:hidden}.tiles .pic>*,.tiles .pic video{display:block;width:100%;height:100%;object-fit:cover}.tiles a:last-child video{object-position:14% 50%}.tiles b{display:block;margin-top:12px;color:#fff;font-weight:600}.tiles a:hover b,.lane a:hover h2{color:var(--sky)}
 .newest{border-top:1px solid #1c2736}.newest .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}.newest .wrap>div{display:grid;gap:16px;justify-items:start}
 .fresh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;border-left:1px solid #2b3648;padding-left:64px}.fresh img{width:100%;aspect-ratio:16/11;object-fit:contain;background:#fff}.fresh>span{display:grid;gap:12px}.fresh small{font-size:var(--t5)}.fresh p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fresh:hover .go-to{color:var(--sky);border-color:var(--sky)}
-.top>.back{right:0;top:0;width:66%;height:100%;object-position:60% 40%;-webkit-mask:linear-gradient(90deg,transparent,#000 50%);mask:linear-gradient(90deg,transparent,#000 50%)}.top .intro{gap:12px}
+.top>.scene{right:0;top:0;width:66%;height:100%;object-position:60% 40%;-webkit-mask:linear-gradient(90deg,transparent,#000 50%);mask:linear-gradient(90deg,transparent,#000 50%)}.top .intro{gap:12px}
 .lane a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:center}
 .lane .say2{display:grid;gap:8px;justify-items:start}.lane .no{display:flex;align-items:center;gap:16px;font-size:var(--t3);font-weight:600;color:#7f8ba0;line-height:1.2}.lane .no::after{content:"";width:52px;height:1px;background:#3a475b}.lane .go-to{margin-top:8px}
 .lane figure{position:relative;margin:0;height:calc(var(--full)/2 - 48px);max-height:420px;background:#000;overflow:hidden}.lane figure video,.lane figure img,.lane figure .clip{display:block;width:100%;height:100%;object-fit:cover}.lane .fit video,.lane .fit img{object-fit:contain}
 .lane figure::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#04080fd9);pointer-events:none}.lane figcaption,.lane em{position:absolute;z-index:1;color:#fff;font-size:var(--t5);font-style:normal}.lane figcaption{left:22px;bottom:14px}.lane em{right:18px;top:14px;background:#04080fb3;padding:3px 12px;border-inline:1px solid #fff}
 .all{justify-items:center}.all .box{padding:0 44px;min-height:54px}
 @media(max-width:699px){.night header.asis .btn{padding:0 8px;font-size:var(--t5)}.night header.asis nav{background:var(--night);border-color:#1c2736}.night header.asis #open-search{order:0}
-.lead-in>.back{width:100%;height:46%;top:auto;bottom:150px;opacity:.95;-webkit-mask:linear-gradient(transparent,#000 40%,#000 75%,transparent);mask:linear-gradient(transparent,#000 40%,#000 75%,transparent)}.lead-in .intro{align-self:start;padding-top:12px}.cue{display:none}.lead-in>.wrap{grid-template-rows:auto 230px auto}.traits{grid-row:3;grid-template-columns:minmax(0,1fr);gap:16px}.traits>div{border:0;padding:0}
-.pair{grid-template-rows:auto auto}.pair>*{min-height:0}.wafer>.wrap{padding-block:200px 40px}.wafer>.back{width:100%;height:230px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.wafer .wrap>div{margin:0}
+.lead-in>.scene{width:100%;height:46%;top:auto;bottom:150px;opacity:.95;-webkit-mask:linear-gradient(transparent,#000 40%,#000 75%,transparent);mask:linear-gradient(transparent,#000 40%,#000 75%,transparent)}.lead-in .intro{align-self:start;padding-top:12px}.cue{display:none}.lead-in>.wrap{grid-template-rows:auto 230px auto}.traits{grid-row:3;grid-template-columns:minmax(0,1fr);gap:16px}.traits>div{border:0;padding:0}
+.pair{grid-template-rows:auto auto}.pair>*{min-height:0}.wafer>.wrap{padding-block:200px 40px}.wafer>.scene{width:100%;height:230px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.wafer .wrap>div{margin:0}
 .across .wrap,.newest .wrap,.fresh,.lane a{grid-template-columns:minmax(0,1fr);gap:24px}.across .wrap{padding-block:40px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .pic{height:170px}.fresh{border:0;padding:0}
-.top>.wrap{padding-block:36px 190px}.top>.back{width:100%;height:230px;top:auto;bottom:0;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}.lane{padding-block:32px}.lane figure{height:200px}.pair.end .all{padding-block:36px}}
+.top>.wrap{padding-block:36px 190px}.top>.scene{width:100%;height:230px;top:auto;bottom:0;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}.lane{padding-block:32px}.lane figure{height:200px}.pair.end .all{padding-block:36px}}
 </style>
 </head>
 <body>
@@ -557,7 +529,7 @@ header.asis .btn .arr{display:none}
 <symbol id="layers" viewBox="0 0 48 48"><path d="M24 7 43 17 24 27 5 17zM5 24l19 10 19-10M5 31l19 10 19-10"/></symbol></svg>
 
 <header class="asis"><div class="wrap">
-<a class="logo" id="logo" href="#home" aria-label="SeeDevice home"><img src="img/logo.svg" alt="" width="91" height="60"></a>
+<a class="logo" id="logo" href="#home" aria-label="SeeDevice home"><img src="img/logo-white.svg" alt="" width="91" height="60"></a>
 <nav id="nav" aria-label="Main"><a href="#about">ABOUT</a><a href="#applications">APPLICATIONS</a><a href="#news">NEWS</a><a href="#blog">BLOG</a><a href="#careers">CAREERS</a></nav>
 <button class="icon" id="open-search" aria-label="Search"><svg class="arr" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
 <a class="btn" href="#contact">Contact <svg class="arr"><use href="#a"/></svg></a>
@@ -566,30 +538,30 @@ header.asis .btn .arr{display:none}
 
 <main id="main" tabindex="-1">
 <div data-page="home" class="dark">
-<section class="screen lead-in"><img class="back" src="img/dark-chip.jpg" alt="Silicon-CMOS SWIR image sensor chip"><div class="wrap"><div class="intro"><p class="kick">Imaging beyond vision</p><h1>Next&#8209;Generation Image Sensor Technology</h1><p>We design and develop high-performance SWIR image sensors that capture what the human eye cannot see.</p>
+<section class="screen lead-in"><img class="scene" src="img/dark-chip.jpg" alt="Silicon-CMOS SWIR image sensor chip"><div class="wrap"><div class="intro"><p class="kick">Imaging beyond vision</p><h1>Next&#8209;Generation Image Sensor Technology</h1><p>We design and develop high-performance SWIR image sensors that capture what the human eye cannot see.</p>
 <div class="row"><a class="box" href="#applications">Explore Applications <svg class="arr"><use href="#a"/></svg></a><a class="go-to" href="#about">About SeeDevice <svg class="arr"><use href="#a"/></svg></a></div></div>
 <p class="cue" aria-hidden="true">Scroll</p>
 <div class="traits"><div><svg class="ico"><use href="#layers"/></svg><h3>Innovation</h3><p>New sensing possibilities</p></div><div><svg class="ico"><use href="#chip"/></svg><h3>Technology</h3><p>Advanced CMOS sensor design</p></div><div><svg class="ico"><use href="#cube"/></svg><h3>Development</h3><p>From concept to real products</p></div></div></div></section>
 <div class="pair">
-<section class="wafer"><img class="back" src="img/dark-wafer.jpg" alt="Silicon wafer"><div class="wrap"><div><p class="kick">Our technology</p><h2>QMOS™</h2><p>A silicon-CMOS based SWIR image sensor with proprietary quantum and plasmonic technology.</p><a class="go-to" href="#technology">Learn More <svg class="arr"><use href="#a"/></svg></a></div></div></section>
+<section class="wafer"><img class="scene" src="img/dark-wafer.jpg" alt="Silicon wafer"><div class="wrap"><div><p class="kick">Our technology</p><h2>QMOS™</h2><p>A silicon-CMOS based SWIR image sensor with proprietary quantum and plasmonic technology.</p><a class="go-to" href="#technology">Learn More <svg class="arr"><use href="#a"/></svg></a></div></div></section>
 <section class="across"><div class="wrap"><div><p class="kick">Applications</p><h2>SWIR Imaging Across Industries</h2></div><div class="tiles" id="tiles"></div></div></section>
 </div>
 <section class="screen last newest"><div class="wrap"><div><p class="kick">What’s new</p><h2>Latest Updates</h2><p>See the latest news and insights from SeeDevice.</p><a class="go-to" href="#news">View News <svg class="arr"><use href="#a"/></svg></a></div><a class="fresh" id="fresh" target="_blank" rel="noopener"></a></div></section>
 </div>
 
-<div data-page="about" hidden>
-<div class="duo"><div class="words"><h1>SWIR for the Masses</h1><p>SeeDevice is a fabless image sensor company pioneering the world’s first Silicon-CMOS SWIR image sensor.</p><div class="row"><a class="btn" href="#applications">Explore Applications</a></div></div>
-<div class="wipe" id="wipe"><img src="img/cola-visible.jpg" alt="A glass of cola in visible light. The drink is opaque."><img src="img/cola-swir.jpg" alt="The same glass in SWIR light, showing a figure inside the drink."><i></i><span>Visible light</span><span>SWIR</span><input type="range" min="0" max="100" value="50" aria-label="Compare visible light with SWIR"></div></div>
-<section class="screen goal"><div class="wrap"><h2>Pioneering the CMOS-SWIR image sensor industry through innovations in quantum sensing technology.</h2>
-<div class="cols"><p>QMOS™ combines quantum photodetector-based pixel arrays with state-of-the-art CMOS mixed signal circuits for high-performance, mass-market SWIR.</p><p>Founded in 2017 by Dr. Hoon Kim, SeeDevice licenses its quantum photodetecting technology to global customers and partners from Plano, Texas.</p><a class="btn white" href="#technology">See the technology</a></div></div></section>
-<section class="screen"><div class="wrap belief"><h2>Our Values</h2><div class="grid" data-values="long"></div></div></section>
-<section class="screen last trust" style="border-top:1px solid var(--line)"><div class="wrap" style="width:100%"><h2>Strategic Partnerships</h2><div class="logos"><img src="img/logo-megachips.png" alt="MegaChips"><img src="img/logo-deere.png" alt="John Deere"></div>
-<h2>Awards and Recognition</h2><div class="awards">
+<div data-page="about" class="asis" hidden>
+<div class="hero tall"><img src="img/dark-about.jpg" alt="Image sensor chip"><div class="wrap"><p class="tag">ABOUT US</p><h1>SWIR for the Masses</h1>
+<p>SeeDevice is a fabless image sensor company pioneering the world's first Silicon-CMOS SWIR image sensor. Our QMOS™ technology combines quantum photodetector-based pixel arrays with state-of-the-art CMOS mixed signal integration circuits, ushering in a new era for high-performance, mass-market SWIR.</p>
+<p>SeeDevice was founded in 2017 by Dr. Hoon Kim, who has over 20 years of academic Research &amp; Development experience in novel nanoengineered CMOS image sensor device technology. The company currently licenses its quantum photodetecting technology to global customers and partners from its HQ in Plano, Texas.</p></div></div>
+<div class="mission"><img src="img/mission.jpg" alt=""><div class="wrap"><div><p class="tag">Our Mission</p><h2>Pioneering the CMOS-SWIR image sensor industry through innovations in quantum sensing technology.</h2></div><a class="btn white" href="#technology">Learn More <svg class="arr"><use href="#a"/></svg></a></div></div>
+<section class="wrap"><h2 class="tag">Our Values</h2><div class="four" data-values="long"></div></section>
+<section class="wrap proof"><div><h2 class="tag">Strategic Partnerships</h2><div class="logos"><img src="img/logo-megachips.png" alt="MegaChips"><img src="img/logo-deere.png" alt="John Deere"></div></div>
+<div><h2 class="tag">Awards and Recognition</h2><div class="awards">
 <div><img src="img/logo-semi.png" alt=""><b>Company of the Year</b><i>Semiconductor Review</i></div><div><img src="img/logo-vision.png" alt=""><b>Most Innovative Image Technology Company</b><i>Corporate Vision</i></div><div><img src="img/logo-leaders.png" alt=""><b>20 Most Innovative Business Leaders to Watch</b><i>Global Business Leaders Magazine</i></div><div><img src="img/logo-era.png" alt=""><b>Top 10 Admired Leaders</b><i>Industry Era Magazine</i></div></div></div></section>
 </div>
 
 <div data-page="applications" class="dark" hidden>
-<div class="pair"><section class="top"><img class="back" src="img/dark-chip-close.jpg" alt="Image sensor chip"><div class="wrap"><div class="intro"><p class="kick">Applications</p><h1>Seeing Beyond the Visible<i>.</i></h1><p>SeeDevice’s SWIR image sensors capture more information, enabling new possibilities across diverse industries.</p></div></div></section><div data-lane="0"></div></div>
+<div class="pair"><section class="top"><img class="scene" src="img/dark-chip-close.jpg" alt="Image sensor chip"><div class="wrap"><div class="intro"><p class="kick">Applications</p><h1>Seeing Beyond the Visible<i>.</i></h1><p>SeeDevice’s SWIR image sensors capture more information, enabling new possibilities across diverse industries.</p></div></div></section><div data-lane="0"></div></div>
 <div class="pair"><div data-lane="1"></div><div data-lane="2"></div></div>
 <div class="pair end"><div data-lane="3"></div><section class="all"><a class="box" href="#all-applications">Explore All Applications <svg class="arr"><use href="#a"/></svg></a></section></div>
 </div>
@@ -600,28 +572,28 @@ header.asis .btn .arr{display:none}
 </div>
 
 <div data-page="technology" hidden>
-<div class="tech screen last" id="tech"><div class="wrap"><div><h1>QMOS™: quantum effect CMOS</h1><p>Our QMOS™ (Quantum effect CMOS) technology harnesses the power of plasmonics and quantum tunneling on standard Si-CMOS image sensors, reaching unparalleled heights of SWIR detection and providing imaging solutions that are faster, more sensitive, and more affordable than anything else on the market.</p></div><figure><span class="clip"><video src="vid/light-change.mp4" poster="img/clip-light-change.jpg" muted loop playsinline preload="none"></video></span><figcaption>As a bright light turns on, a conventional CMOS image washes out. The QMOS™ image keeps its detail.</figcaption></figure></div></div>
+<div class="tech screen last" id="tech"><div class="wrap"><div><h1>QMOS™: quantum effect CMOS</h1><p>QMOS™ applies plasmonics and quantum tunneling to standard silicon CMOS image sensors, so one affordable chip can detect short-wave infrared light as well as visible light.</p></div><figure><span class="clip"><video src="vid/light-change.mp4" poster="img/clip-light-change.jpg" muted loop playsinline preload="none"></video></span><figcaption>As a bright light turns on, a conventional CMOS image washes out. The QMOS™ image keeps its detail.</figcaption></figure></div></div>
 </div>
 
 <div data-page="news" class="asis" hidden>
-<div class="hero"><img src="img/hero-news.jpg" alt="Silicon wafer"><div class="wrap"><p class="tag">NEWS</p><h1>News &amp; Updates</h1><p>The latest news, announcements, and events from SeeDevice.</p></div></div>
+<div class="hero"><img src="img/dark-wafer.jpg" alt="Silicon wafer"><div class="wrap"><p class="tag">NEWS</p><h1>News &amp; Updates</h1><p>The latest news, announcements, and events from SeeDevice.</p></div></div>
 <section class="wrap"><div class="bar" id="news-bar"><input class="find" id="news-find" type="search" placeholder="Search news" aria-label="Search news"></div><div id="news-list" aria-live="polite"></div></section>
 </div>
 
-<div data-page="blog" hidden>
-<div class="wrap shelf"><h1>Insights from the World of Sensors</h1><select id="blog-kind" aria-label="Topic"></select><input class="find" id="blog-find" type="search" placeholder="Search blog" aria-label="Search blog"></div>
-<div id="blog-list" aria-live="polite"></div>
+<div data-page="blog" class="asis" hidden>
+<div class="hero"><img src="img/dark-blog.jpg" alt="Silicon wafer"><div class="wrap"><p class="tag">BLOG</p><h1>Insights from the World of Sensors</h1><p>Technology, applications, and industry trends in SWIR imaging.</p></div></div>
+<section class="wrap"><div class="bar plain" id="blog-bar"><input class="find" id="blog-find" type="search" placeholder="Search blog" aria-label="Search blog"></div><div id="blog-list" aria-live="polite"></div></section>
 </div>
 
 <div data-page="careers" class="asis" hidden>
-<div class="hero"><img src="img/hero-careers.jpg" alt="Image sensor chip"><div class="wrap"><p class="tag">CAREERS</p><h1>Build the Future of Imaging</h1><p>Join SeeDevice and help bring next-generation SWIR imaging to the world.</p></div></div>
+<div class="hero"><img src="img/dark-careers.jpg" alt="Image sensor chip"><div class="wrap"><p class="tag">CAREERS</p><h1>Build the Future of Imaging</h1><p>Join SeeDevice and help bring next-generation SWIR imaging to the world.</p></div></div>
 <section class="wrap"><h2 class="tag">Our Culture</h2><div class="four" data-values="short"></div></section>
 <div class="wrap"><div class="join"><p>JOIN US</p><h2>Make an Impact with SeeDevice</h2></div></div>
 <section class="wrap" id="jobs"><div><p class="tag">Open Positions</p><div class="hire"><h2>We Are Hiring</h2><p>We strive to build a culture of belonging, diversity, and a community of collaboration. We are looking for strong candidates to join our experienced team.</p></div><div id="job-list"></div></div></section>
 </div>
 
 <div data-page="contact" hidden>
-<div class="hero"><img src="img/hero-about.jpg" alt="Image sensor chip"><div class="wrap"><p class="tag">CONTACT</p><h1>Talk to SeeDevice</h1><p>Reach our team in Plano, Texas.</p></div></div>
+<div class="hero"><img src="img/dark-about.jpg" alt="Image sensor chip"><div class="wrap"><p class="tag">CONTACT</p><h1>Talk to SeeDevice</h1><p>Reach our team in Plano, Texas.</p></div></div>
 <section class="wrap reach"><div><h3>Email</h3><p><a href="mailto:info@seedevice.com">info@seedevice.com</a></p></div><div><h3>Phone</h3><p><a href="tel:+14692879109">(469) 287-9109</a></p></div><div><h3>Office</h3><p>8560 Belleview Dr., Suite 315<br>Plano, TX 75024</p></div></section>
 <section class="wrap write"><div><h2>Send us an email</h2><p>Tell us about your project or question. Your message goes to info@seedevice.com.</p></div>
 <form id="mail" novalidate>
@@ -769,15 +741,17 @@ function pick(id){const t=tools.find(x=>x.id==id),box=$('#row-'+t.cat.id);
   box.querySelector('figcaption').textContent=says[i];box.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.part==i));watch(box.querySelector('.stage'))};
  box.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>part(+b.dataset.part));part(0)}
 $('#uses').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)pick(b.dataset.pick)});
-$('#wipe input').addEventListener('input',e=>$('#wipe').style.setProperty('--x',e.target.value+'%'));
 $$('[data-values]').forEach(e=>e.innerHTML=values.map(([i,t,l,s])=>`<div><svg class="ico"><use href="#${i}"/></svg><h3>${t}</h3><p>${e.dataset.values=='short'&&s||l}</p></div>`).join(''));
 $('#job-list').innerHTML=Object.entries(jobs).map(([g,l])=>`<h3 class="team">${g}</h3>${l.map(([t,k])=>`<a class="job" href="${jobLink(k)}" target="_blank" rel="noopener"><h4>${t}</h4><span>${jobPlace}</span><span class="go">Apply on Indeed ${arr}</span></a>`).join('')}`).join('');
 const none='<p>No matching articles. Try another word or choose All.</p>';
 const out='target="_blank" rel="noopener"';
 const newsRow=n=>`<a class="item" href="${n.url}" ${out}><img class="${n.logo?'logo-pic':''}" src="img/${n.img}.jpg" alt=""><div><div class="meta"><b>${n.kind}</b><span>${n.date}</span></div><h3>${n.title}</h3></div>${arr}</a>`;
 const newsCard=n=>`<a class="post" href="${n.url}" ${out}><img class="${n.logo?'logo-pic':''}" src="img/${n.img}.jpg" alt="" loading="lazy"><b class="kind">${n.kind}</b><h3>${n.title}</h3><p>${n.text}</p><div class="meta"><span>${n.date}</span>${arr}</div></a>`;
+const post=b=>`<a class="post" href="#${b.id}"><img src="img/${b.img}.jpg" alt="" loading="lazy"><h3>${b.title}</h3><p>${b.text}</p><div class="meta"><span>${b.date}</span><span>By ${b.by}</span>${arr}</div></a>`;
 function drawNews(l){const f=l[0],all=l.length==news.length;
  $('#news-list').innerHTML=!f?none:all?`<div class="news"><a class="lead" href="${f.url}" ${out}><img src="img/${f.img}.jpg" alt=""><span class="kind">${f.kind}</span><h2>${f.title}</h2><p>${f.text}</p><div class="meta"><span>${f.date}</span>${arr}</div></a><div>${l.slice(1,6).map(newsRow).join('')}</div></div><h2 class="tag" style="margin-top:44px">More News</h2><div class="posts">${l.slice(6).map(newsCard).join('')}</div>`:`<div class="posts">${l.map(newsCard).join('')}</div>`}
+function drawBlog(l){const f=l[0]===blog[0]&&l[0],r=f?l.slice(1):l;
+ $('#blog-list').innerHTML=!l.length?none:(f?`<a class="feat" href="#${f.id}"><img src="img/${f.img}.jpg" alt=""><div><b style="color:var(--blue)">FEATURED</b><h2>${f.title}</h2><p>${f.text}</p><div class="meta"><span>${f.date}</span><span>By ${f.by}</span>${arr}</div></div></a>`:'')+(r.length?`<h2 class="tag">Latest Articles</h2><div class="posts">${r.map(post).join('')}</div>`:'')}
 function filter(name,list,cats,get,draw){
  const bar=$(`#${name}-bar`),find=$(`#${name}-find`);let cat='All';
  find.insertAdjacentHTML('beforebegin',['All',...cats].map(c=>`<button class="chip" aria-pressed="${c=='All'}">${c}</button>`).join(''));
@@ -785,14 +759,7 @@ function filter(name,list,cats,get,draw){
  bar.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;bar.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));go()});
  find.addEventListener('input',go);go()}
 filter('news',news,['Press Releases','Company News','Awards','Events & Exhibitions','Media Coverage'],x=>[x.kind],drawNews);
-/* blog: one post fills one screen; five are shown at a time */
-{const kind=$('#blog-kind'),find=$('#blog-find'),box=$('#blog-list'),STEP=5;let max=STEP;
- const item=b=>`<article class="story"><a class="wrap" href="#${b.id}"><img src="img/${b.img}.jpg" alt="" loading="lazy"><div class="txt"><p class="when"><b>${b.by}</b><span>${b.date}</span></p><h2>${b.title}</h2><p>${b.text}</p><span class="more">Read the post</span></div></a></article>`;
- kind.innerHTML='<option value="All">All topics</option>'+['SWIR','Sensor','Imaging','AR/VR','LiDAR','CMOS','Surveillance','Smart City','Biometrics','Security','X-Ray','Silicon Inspection','Santa Tracking'].map(c=>`<option>${c}</option>`).join('');
- const go=()=>{const q=find.value.trim().toLowerCase(),l=blog.filter(b=>(kind.value=='All'||b.tags.includes(kind.value))&&(b.title+' '+b.text+' '+b.by+' '+b.tags).toLowerCase().includes(q));
-  box.innerHTML=l.length?l.slice(0,max).map(item).join('')+(l.length>max?`<div class="wrap next"><button class="btn" data-more>Show more posts</button><span>${max} of ${l.length}</span></div>`:''):'<div class="wrap" style="padding-block:40px"><p>No matching posts. Try another word or choose all topics.</p></div>'};
- const again=()=>{max=STEP;go()};kind.addEventListener('change',again);find.addEventListener('input',again);
- box.addEventListener('click',e=>{if(!e.target.closest('[data-more]'))return;const from=max;max+=STEP;go();const n=box.querySelectorAll('.story')[from];n.querySelector('a').focus({preventScroll:true});n.scrollIntoView()});go()}
+filter('blog',blog,['SWIR','Sensor','Imaging','AR/VR','LiDAR','CMOS','Surveillance','Smart City','Biometrics','Security','X-Ray','Silicon Inspection','Santa Tracking'],x=>x.tags,drawBlog);
 
 /* demo clips play only while on screen, and stay still for people who prefer reduced motion */
 /* clips that begin on a black screen open at this second instead */
@@ -823,7 +790,7 @@ function detail(id){
 function show(focus){
  const h=location.hash.slice(1),spot=spots[h];let page=spot?spot[0]:pages.includes(h)?h:'home',tab=page=='technology'||page=='all-applications'?'applications':page;
  const d=detail(h);if(d){page='detail';tab=d}
- document.documentElement.classList.toggle('snap',['home','about','applications','all-applications','blog'].includes(page));document.documentElement.classList.toggle('night',['home','applications','all-applications','technology'].includes(page));$('#logo img').src='img/logo'+(document.documentElement.classList.contains('night')?'-white':'')+'.svg';
+ document.documentElement.classList.toggle('snap',['home','about','applications','all-applications'].includes(page));
  $$('[data-page]').forEach(p=>p.hidden=p.dataset.page!=page);
  $$('nav a').forEach(a=>a.hash=='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  closeMenu();if($('#search').open)$('#search').close();
