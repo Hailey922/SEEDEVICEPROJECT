@@ -157,23 +157,7 @@ footer{margin-top:0!important;scroll-snap-align:end}
 
 .tech.screen .wrap{padding-block:0}.tech .clip video{max-height:calc(var(--full) - var(--foot) - 150px);object-fit:contain;background:#000}
 
-/* ---------- applications ---------- */
 .tech p:not(.tag){font-size:var(--t3)!important}.tech .wrap{gap:50px}
-.use{border-top:1px solid #1b294a}
-.use>.wrap{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(32px,calc(5*var(--vw)),80px);align-items:center}
-.use h2+p{margin-top:8px}
-.picks{margin-top:clamp(20px,calc(4*var(--vh)),40px)}.pick{border-top:1px solid #24365f}.pick:last-child{border-bottom:1px solid #24365f}
-.pick button{display:block;width:100%;text-align:left;background:none;border:0;padding:13px 0;min-height:48px;font-size:var(--t3);line-height:1.25;color:#93a5c8;font-weight:500}.pick h3{font-weight:500}.pick button:hover{color:#fff}
-.pick button[aria-expanded=true]{color:#fff;padding-left:18px;box-shadow:inset 4px 0 var(--sky)}
-.pick>div{padding:0 0 16px 18px;box-shadow:inset 4px 0 var(--sky)}
-.pick summary{cursor:pointer;color:var(--sky);font-size:var(--t5);font-weight:600;padding:10px 0 4px;list-style:none;width:max-content}.pick summary::-webkit-details-marker{display:none}.pick summary:hover{text-decoration:underline}
-.pick details p,.pick .note{font-size:var(--t5)}.pick .note{color:#fff;margin-top:8px}
-.show{margin:0}.stage{height:min(calc(64*var(--vh)),calc(var(--full) - 170px));min-height:280px;background:#000;display:flex;gap:2px}
-.stage>*{flex:1 1 0;min-width:0;height:100%;object-fit:contain;display:block}.stage .clip video{width:100%;height:100%;object-fit:contain}
-.under{display:flex;gap:20px;align-items:center;min-height:64px;margin-top:12px}.show figcaption{font-size:var(--t5);flex:1}
-.thumbs{display:flex;gap:8px}.thumbs button{width:88px;height:56px;padding:0;border:2px solid transparent;background:#000;opacity:.6}.thumbs button:hover{opacity:1}.thumbs button[aria-pressed=true]{border-color:var(--sky);opacity:1}.thumbs img{width:100%;height:100%;object-fit:cover}
-.use.ask>.wrap{grid-template-columns:minmax(0,1fr);gap:28px;justify-items:start}.ask h2{max-width:20em}
-@media(max-width:699px){.use>.wrap{grid-template-columns:minmax(0,1fr)}.use .show{grid-row:1}.stage{height:auto;min-height:0;aspect-ratio:4/3}}
 
 
 /* ---------- header, News, Careers and footer: the original design, in the shared font and five sizes ---------- */
@@ -462,7 +446,7 @@ header.asis .btn .arr{display:none}
 .night .btn,.night .asis .btn{background:none;border:1px solid #c6cfdb;color:#fff}.night .btn:hover,.night .asis .btn:hover{background:#fff;color:#0b1f4d}
 .night .hero{background:var(--night)}
 .night .asis .chip,.night .find,.night .asis .find{background:none;border-color:#3a475b;color:#fff}.night .asis .chip:hover{background:var(--pale)}.night .asis .chip[aria-pressed=true]{background:#fff;border-color:#fff;color:#0b1f4d}
-.night .logos img{background:#fff;padding:8px 14px;box-sizing:content-box}.night .awards img{width:100%;height:72px;background:#fff;padding:6px 10px}
+.logos img{height:48px;width:auto}.awards img{height:62px;width:auto}
 .night .asis .plain .chip{border-color:transparent}.night .asis .plain .chip[aria-pressed=true]{border-color:#fff}
 .night .asis .lead{background:#0a1424}.night .asis .lead::after{background:linear-gradient(#0a142400 12%,#0a1424d9 40%,#0a1424 57%)}
 .night .lead .kind{background:#2751a0}.night .asis .ico{stroke:#e4eaf3}
@@ -475,7 +459,7 @@ header.asis .btn .arr{display:none}
 .box{display:inline-flex;align-items:center;gap:16px;min-height:50px;padding:0 26px;border:1px solid #c6cfdb;color:#fff;font-weight:600}.box:hover{background:#fff;color:var(--navy)}
 .go-to{display:inline-flex;align-items:center;gap:14px;color:#fff;font-weight:600;border-bottom:1px solid #c6cfdb;padding:6px 0;justify-self:start}.go-to:hover{color:var(--sky);border-color:var(--sky)}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.lead-in,.wafer,.top{position:relative;overflow:hidden}.lead-in>.wrap,.wafer>.wrap,.top>.wrap{position:relative;width:100%}
+.lead-in,.wafer{position:relative;overflow:hidden}.lead-in>.wrap,.wafer>.wrap{position:relative;width:100%}
 .scene{position:absolute;object-fit:cover;pointer-events:none}
 .lead-in{padding-block:clamp(20px,calc(3*var(--vh)),40px);align-content:stretch}
 .lead-in>.scene{right:0;top:0;width:78%;height:88%;object-position:62% 50%;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 48%),linear-gradient(#000 62%,transparent);mask:linear-gradient(90deg,transparent 4%,#000 48%),linear-gradient(#000 62%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
@@ -485,24 +469,19 @@ header.asis .btn .arr{display:none}
 .traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(14px,calc(3*var(--vh)),30px)}.traits>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 22px;align-items:center;padding:4px 20px 4px 44px;border-left:1px solid #2b3648}.traits>div:first-child{border:0;padding-left:0}.traits .ico{grid-row:1/3;stroke:#e4eaf3;width:42px;height:42px}.traits p{font-size:var(--t5)}
 /* two bands share one window exactly */
 .pair{min-height:var(--full);scroll-snap-align:start;display:grid;grid-template-rows:repeat(2,minmax(0,1fr))}.pair>*{border-top:1px solid #1c2736;display:grid;align-items:center;min-height:calc(var(--full)/2)}
-.pair.end{min-height:calc(var(--full) - var(--foot));grid-template-rows:auto minmax(120px,1fr)}.pair.end .all{min-height:0}
+.pair.end{min-height:calc(var(--full) - var(--foot))}.pair.end>*{min-height:calc((var(--full) - var(--foot))/2)}
 .wafer>.scene{left:0;top:0;width:56%;height:100%;transform:scaleX(-1);object-position:88% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
 .wafer .wrap>div{margin-left:56%;display:grid;gap:14px;justify-items:start}.wafer h2{font-size:var(--t1);line-height:1.02;letter-spacing:-.035em}
-.across .wrap{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center;padding-block:24px}.across .kick{margin-bottom:14px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.tiles .pic{display:block;height:calc(var(--full)/2 - 110px);max-height:260px;background:#000;overflow:hidden}.tiles .pic>*,.tiles .pic video{display:block;width:100%;height:100%;object-fit:cover}.tiles a:last-child video{object-position:14% 50%}.tiles b{display:block;margin-top:12px;color:#fff;font-weight:600}.tiles a:hover b,.lane a:hover h2{color:var(--sky)}
+.across .wrap{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center;padding-block:24px}.across .kick{margin-bottom:14px}.across .go-to{margin-top:22px}.across .app video,.across .app img{aspect-ratio:auto!important;height:calc(var(--full) - 270px);max-height:440px;border-radius:2px}.across .app h3 .arr{flex:none}.across .app:hover h3{color:var(--sky)}
 .newest{border-top:1px solid #1c2736}.newest .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}.newest .wrap>div{display:grid;gap:16px;justify-items:start}
-.fresh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;border-left:1px solid #2b3648;padding-left:64px}.fresh img{width:100%;aspect-ratio:16/11;object-fit:contain;background:#fff}.fresh>span{display:grid;gap:12px}.fresh small{font-size:var(--t5)}.fresh p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fresh:hover .go-to{color:var(--sky);border-color:var(--sky)}
-.top>.scene{right:0;top:0;width:66%;height:100%;object-position:60% 40%;-webkit-mask:linear-gradient(90deg,transparent,#000 50%);mask:linear-gradient(90deg,transparent,#000 50%)}.top .intro{gap:12px}
-.lane a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:center}
-.lane .say2{display:grid;gap:8px;justify-items:start}.lane .no{display:flex;align-items:center;gap:16px;font-size:var(--t3);font-weight:600;color:#7f8ba0;line-height:1.2}.lane .no::after{content:"";width:52px;height:1px;background:#3a475b}.lane .go-to{margin-top:8px}
-.lane figure{position:relative;margin:0;height:calc(var(--full)/2 - 48px);max-height:420px;background:#000;overflow:hidden}.lane figure video,.lane figure img,.lane figure .clip{display:block;width:100%;height:100%;object-fit:cover}.lane .fit video,.lane .fit img{object-fit:contain}
-.lane figure::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#04080fd9);pointer-events:none}.lane figcaption,.lane em{position:absolute;z-index:1;color:#fff;font-size:var(--t5);font-style:normal}.lane figcaption{left:22px;bottom:14px}.lane em{right:18px;top:14px;background:#04080fb3;padding:3px 12px;border-inline:1px solid #fff}
-.all{justify-items:center}.all .box{padding:0 44px;min-height:54px}
-@media(max-width:699px){.night header.asis .btn{padding:0 8px;font-size:var(--t5)}.night header.asis nav{background:var(--night);border-color:#1c2736}.night header.asis #open-search{order:0}
+.fresh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;border-left:1px solid #2b3648;padding-left:64px}.fresh img{width:100%;aspect-ratio:16/11;max-height:calc((var(--full) - var(--foot))/2 - 48px);object-fit:contain;background:#fff}.fresh>span{display:grid;gap:8px}.night .asis .clip video{height:auto}.fresh small{font-size:var(--t5)}.fresh p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.fresh:hover .go-to{color:var(--sky);border-color:var(--sky)}
+@media(max-width:699px){.newest .wrap{padding-block:40px}.night header.asis .btn{padding:0 8px;font-size:var(--t5)}.night header.asis nav{background:var(--night);border-color:#1c2736}.night header.asis #open-search{order:0}
 .lead-in>.scene{width:100%;height:46%;top:auto;bottom:150px;opacity:.95;-webkit-mask:linear-gradient(transparent,#000 40%,#000 75%,transparent);mask:linear-gradient(transparent,#000 40%,#000 75%,transparent)}.lead-in .intro{align-self:start;padding-top:12px}.cue{display:none}.lead-in>.wrap{grid-template-rows:auto 230px auto}.traits{grid-row:3;grid-template-columns:minmax(0,1fr);gap:16px}.traits>div{border:0;padding:0}
-.pair{grid-template-rows:auto auto}.pair>*{min-height:0}.wafer>.wrap{padding-block:200px 40px}.wafer>.scene{width:100%;height:230px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.wafer .wrap>div{margin:0}
-.across .wrap,.newest .wrap,.fresh,.lane a{grid-template-columns:minmax(0,1fr);gap:24px}.across .wrap{padding-block:40px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .pic{height:170px}.fresh{border:0;padding:0}
-.top>.wrap{padding-block:36px 190px}.top>.scene{width:100%;height:230px;top:auto;bottom:0;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}.lane{padding-block:32px}.lane figure{height:200px}.pair.end .all{padding-block:36px}}
+.pair{grid-template-rows:auto auto}.pair>*,.pair.end>*{min-height:0}.across .app video,.across .app img{height:220px}.wafer>.wrap{padding-block:200px 40px}.wafer>.scene{width:100%;height:230px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.wafer .wrap>div{margin:0}
+.across .wrap,.newest .wrap,.fresh{grid-template-columns:minmax(0,1fr);gap:24px}.across .wrap{padding-block:40px}.fresh{border:0;padding:0}
+}
+.night .asis .field{background:#0a1220;border-block:1px solid var(--line)}.night .asis .say li{background:#17233a}.night .asis .tool figcaption{color:#93a0b4}.night .asis .jump a{border-color:#3a475b}.night .asis .cta{background:#0a1424 linear-gradient(115deg,#081226 55%,#1b3a6b 78%,#0a1424)}
+.night .asis .tool figure>.whole{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -542,11 +521,11 @@ header.asis .btn .arr{display:none}
 <div class="row"><a class="box" href="#applications">Explore Applications <svg class="arr"><use href="#a"/></svg></a><a class="go-to" href="#about">About SeeDevice <svg class="arr"><use href="#a"/></svg></a></div></div>
 <p class="cue" aria-hidden="true">Scroll</p>
 <div class="traits"><div><svg class="ico"><use href="#layers"/></svg><h3>Innovation</h3><p>New sensing possibilities</p></div><div><svg class="ico"><use href="#chip"/></svg><h3>Technology</h3><p>Advanced CMOS sensor design</p></div><div><svg class="ico"><use href="#cube"/></svg><h3>Development</h3><p>From concept to real products</p></div></div></div></section>
-<div class="pair">
+<section class="screen across"><div class="wrap"><div><p class="kick">Applications</p><h2>SWIR Imaging Across Industries</h2><a class="go-to" href="#applications">Explore Applications <svg class="arr"><use href="#a"/></svg></a></div><div class="apps" data-apps></div></div></section>
+<div class="pair end">
 <section class="wafer"><img class="scene" src="img/dark-wafer.jpg" alt="Silicon wafer"><div class="wrap"><div><p class="kick">Our technology</p><h2>QMOS™</h2><p>A silicon-CMOS based SWIR image sensor with proprietary quantum and plasmonic technology.</p><a class="go-to" href="#technology">Learn More <svg class="arr"><use href="#a"/></svg></a></div></div></section>
-<section class="across"><div class="wrap"><div><p class="kick">Applications</p><h2>SWIR Imaging Across Industries</h2></div><div class="tiles" id="tiles"></div></div></section>
+<section class="newest"><div class="wrap"><div><p class="kick">What’s new</p><h2>Latest Updates</h2><p>See the latest news and insights from SeeDevice.</p><a class="go-to" href="#news">View News <svg class="arr"><use href="#a"/></svg></a></div><a class="fresh" id="fresh" target="_blank" rel="noopener"></a></div></section>
 </div>
-<section class="screen last newest"><div class="wrap"><div><p class="kick">What’s new</p><h2>Latest Updates</h2><p>See the latest news and insights from SeeDevice.</p><a class="go-to" href="#news">View News <svg class="arr"><use href="#a"/></svg></a></div><a class="fresh" id="fresh" target="_blank" rel="noopener"></a></div></section>
 </div>
 
 <div data-page="about" class="asis" hidden>
@@ -555,20 +534,16 @@ header.asis .btn .arr{display:none}
 <p>SeeDevice was founded in 2017 by Dr. Hoon Kim, who has over 20 years of academic Research &amp; Development experience in novel nanoengineered CMOS image sensor device technology. The company currently licenses its quantum photodetecting technology to global customers and partners from its HQ in Plano, Texas.</p></div></div>
 <div class="mission"><img src="img/mission.jpg" alt=""><div class="wrap"><div><p class="tag">Our Mission</p><h2>Pioneering the CMOS-SWIR image sensor industry through innovations in quantum sensing technology.</h2></div><a class="btn white" href="#technology">Learn More <svg class="arr"><use href="#a"/></svg></a></div></div>
 <section class="wrap"><h2 class="tag">Our Values</h2><div class="four" data-values="long"></div></section>
-<section class="wrap proof"><div><h2 class="tag">Strategic Partnerships</h2><div class="logos"><img src="img/logo-megachips.png" alt="MegaChips"><img src="img/logo-deere.png" alt="John Deere"></div></div>
+<section class="wrap proof"><div><h2 class="tag">Strategic Partnerships</h2><div class="logos"><img src="img/logo-megachips-white.png" alt="MegaChips"><img src="img/logo-deere-white.png" alt="John Deere"></div></div>
 <div><h2 class="tag">Awards and Recognition</h2><div class="awards">
-<div><img src="img/logo-semi.png" alt=""><b>Company of the Year</b><i>Semiconductor Review</i></div><div><img src="img/logo-vision.png" alt=""><b>Most Innovative Image Technology Company</b><i>Corporate Vision</i></div><div><img src="img/logo-leaders.png" alt=""><b>20 Most Innovative Business Leaders to Watch</b><i>Global Business Leaders Magazine</i></div><div><img src="img/logo-era.png" alt=""><b>Top 10 Admired Leaders</b><i>Industry Era Magazine</i></div></div></div></section>
+<div><img src="img/logo-semi-white.png" alt=""><b>Company of the Year</b><i>Semiconductor Review</i></div><div><img src="img/logo-vision-white.png" alt=""><b>Most Innovative Image Technology Company</b><i>Corporate Vision</i></div><div><img src="img/logo-leaders-white.png" alt=""><b>20 Most Innovative Business Leaders to Watch</b><i>Global Business Leaders Magazine</i></div><div><img src="img/logo-era-white.png" alt=""><b>Top 10 Admired Leaders</b><i>Industry Era Magazine</i></div></div></div></section>
 </div>
 
-<div data-page="applications" class="dark" hidden>
-<div class="pair"><section class="top"><img class="scene" src="img/dark-chip-close.jpg" alt="Image sensor chip"><div class="wrap"><div class="intro"><p class="kick">Applications</p><h1>Seeing Beyond the Visible<i>.</i></h1><p>SeeDevice’s SWIR image sensors capture more information, enabling new possibilities across diverse industries.</p></div></div></section><div data-lane="0"></div></div>
-<div class="pair"><div data-lane="1"></div><div data-lane="2"></div></div>
-<div class="pair end"><div data-lane="3"></div><section class="all"><a class="box" href="#all-applications">Explore All Applications <svg class="arr"><use href="#a"/></svg></a></section></div>
-</div>
-
-<div data-page="all-applications" class="dark" hidden>
-<h1 class="unseen">All applications</h1><div id="uses"></div>
-<section class="screen last use ask"><div class="wrap"><h2>Talk with our team about SWIR in your industry.</h2><a class="box" href="#contact">Contact Us <svg class="arr"><use href="#a"/></svg></a></div></section>
+<div data-page="applications" class="asis" hidden>
+<div class="hero"><img src="img/dark-chip-close.jpg" alt="Image sensor chip"><div class="wrap"><p class="tag">APPLICATIONS</p><h1>Advanced Vision. Real&#8209;World Applications.</h1><p>SeeDevice’s QMOS™ technology enables advanced imaging and sensing capabilities across biomedical, automotive, industrial, and motion tracking applications.</p></div></div>
+<section class="wrap"><div class="mid"><h2>Four fields, fifteen applications</h2><p>From detecting subtle biological signals to identifying objects in challenging environments, our technology expands the possibilities of Silicon-CMOS imaging.</p><div class="jump" id="jump"></div></div></section>
+<div id="uses"></div>
+<section class="wrap"><div class="cta"><h2>Explore Your Application</h2><p>Talk with our team about how SWIR can create new opportunities in your industry.</p><a class="btn white" href="#contact">Contact Us <svg class="arr"><use href="#a"/></svg></a></div></section>
 </div>
 
 <div data-page="technology" hidden>
@@ -623,12 +598,7 @@ header.asis .btn .arr{display:none}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],arr='<svg class="arr"><use href="#a"/></svg>';
 /* ---------- content: edit here ---------- */
 /* home page fields: [picture, name, line, where it leads on the Applications page] */
-/* Home and Applications pages: [field, name, line, picture on Home, picture on Applications, its caption, kind of light or sensor] */
-const fields=[
- ['app-biomedical','Biomedical','Deeper, safer, and more precise imaging for life sciences.','=home-biometrics','>hand-vein','Vein Mapping','QMOS™'],
- ['app-automotive','Automotive','Enhanced vision for safer and more reliable mobility.','>license-plate','>cmos-qmos','Perceptive Vision','CMOS / QMOS™'],
- ['app-swir','Industrial','High-resolution inspection for quality, safety, and efficiency.','=clip-wafer','=cola-pair','Machine Vision','Visible / SWIR'],
- ['app-motion','Motion Tracking','Reliable sensing for motion, gesture, and object tracking.','>face-mesh','>night-pose','Night Vision','NIR']];
+const apps=[['>home-adas','ADAS / AV','Object recognition for assisted and autonomous driving','app-automotive'],['>home-thermal','Thermal','Heat that visible light cannot show','temperature-monitoring'],['home-depth','Depth','Distance and shape in three dimensions','depth-sensing'],['home-biometrics','Biometrics','Vein patterns for identity verification','vein-mapping']];
 /* the news item shown on Home: its place in the news list below, counted from 0 */
 const HOME_NEWS=1;
 /* apps: [id, name, short line, picture, full description, where it is used, demo files still to add, note]
@@ -646,7 +616,7 @@ const uses=[
  ['perceptive-vision','Perceptive Vision','Sees fast-moving objects and the road around them.','>cmos-qmos pylons','Integration times on the order of nanoseconds minimize motion blur, so thin, fast-moving objects and roadside structures can be captured clearly. The image also keeps its contrast in bright scenes.',['Fast-moving objects','Traffic pylons and road structures'],'pylons for web.gif, CMOS_edited.gif, QMOS_edited.gif'],
  ['depth-sensing','3D Depth Sensing','Measures distance and maps space in three dimensions.','=depth-pair','This technology brings SWIR-based depth sensing to a Silicon-CMOS image sensor.',['Facial recognition','Motion detection','Autonomous robots'],'Depth detection images, SWIR and VIS'],
  ['license-plate-recognition','License Plate Recognition','Reads vehicle license plates.','>license-plate','High dynamic range and fast integration time work together to pick out the letters and numbers on a license plate quickly and accurately.',[],'LPR.gif']]},
-{id:'app-swir',icon:'wave',title:'Industrial',sub:'SWIR & Infrared Imaging',
+{id:'app-swir',icon:'wave',title:'SWIR',sub:'Industrial & Infrared Imaging',
  text:'SWIR imaging reveals information beyond the visible spectrum, enabling material inspection, temperature-related sensing, and enhanced machine vision.',apps:[
  ['temperature-monitoring','Temperature Monitoring','Gathers temperature information from infrared light.','>thermal','The sensor detects infrared signals emitted by an object to collect temperature-related information that is hard to see with the eye.',['Industrial equipment','Scientific inspection','Machine vision'],'thermal1-gif-2.gif, thermal2-gif-2.gif'],
  ['machine-vision','Machine Vision Imaging','Looks inside materials and products.','=cola-pair','Some materials that are opaque in visible light let SWIR through, revealing the contents inside or differences between materials.',['Packaging and container inspection','Non-destructive quality inspection'],'CocaCola_Visible_Light.png, CocaCola_SWIR_Light.png'],
@@ -657,23 +627,23 @@ const uses=[
  ['night-vision','Night Vision','Detects movement in the dark.','>night-pose night-walk','High sensitivity to near-infrared (NIR) light makes it possible to detect a person’s posture and movement even in dark surroundings.',[],'PoseDetection1-gif.gif, PoseDetection2-gif.gif'],
  ['facial-recognition','Facial Recognition','Recognizes faces in three dimensions.','>face-mesh','QMOS™-based 3D facial recognition can be applied inside vehicles and in extended reality (XR) environments.',['Driver and passenger monitoring','XR environments'],'face mesh-gif-1.gif'],
  ['gesture-control','Gesture Control','Hand tracking and touch-free control.','>gesture hand-distance','Integration times on the order of nanoseconds and high dynamic range support distance measurement and hand tracking.',['Virtual reality','Surgical assistance','Touch-free device control'],'hand distance measurement-gif.gif, finger gesture control2-gif.gif']]}];
-/* captions, one for each picture or video of an application, in the same order */
+/* captions of the real demos; an application without one still shows an illustration and the file it is waiting for */
 const demos={
- "vein-mapping":["Vein pattern in a hand.","Vein pattern in a finger."],
- "x-ray-imaging":["X-ray test setup.","A captured X-ray image."],
- "glucose-monitoring":["Predicted and actual glucose levels in a test.","How the light signal is analyzed."],
- "pulse-oximeter":["Live reading on the test board.","How Hb and HbO₂ absorb light at each wavelength."],
- "object-detection":["Vehicles and pedestrians detected at a crossing.","Object classification in a lab scene."],
- "perceptive-vision":["The same street with a conventional CMOS sensor and with QMOS™.","Thin roadside pylons from a moving car."],
- "depth-sensing":["Two sets of glasses at different distances (left), with depth shown in color (right)."],
- "license-plate-recognition":["License plates located and read as cars pass."],
- "temperature-monitoring":["The same heated object in visible light (left) and as SWIR heat (right)."],
- "machine-vision":["A glass of cola in visible light (left) and in SWIR light (right), which reveals the figure inside."],
- "wafer-inspection":["Printed text becomes readable through the wafer once it is lit with SWIR light."],
- "consumer-products":["Room lights switched off and on: the sensor image on the laptop, beside a phone camera."],
- "night-vision":["Body pose tracked at night: stretching.","Body pose tracked at night: walking."],
- "facial-recognition":["A face mesh following two people at once."],
- "gesture-control":["Finger distance setting the volume.","The distance to each hand."]
+ "vein-mapping": "Vein patterns in a hand (top) and a finger (bottom).",
+ "x-ray-imaging": "X-ray test setup (top) and a captured X-ray image (bottom).",
+ "glucose-monitoring": "Predicted and actual glucose levels in a test (top), and how the light signal is analyzed (bottom).",
+ "machine-vision": "A glass of cola in visible light (left) and in SWIR light (right), which reveals the figure inside.",
+ "pulse-oximeter": "Live reading on the test board (top), and how Hb and HbO₂ absorb light at each wavelength (bottom).",
+ "object-detection": "Vehicles and pedestrians detected at a crossing (top) and object classification in a lab scene (bottom).",
+ "perceptive-vision": "The same street with a conventional CMOS sensor and with QMOS™ (top), and thin roadside pylons from a moving car (bottom).",
+ "temperature-monitoring": "The same heated object in visible light (left) and as SWIR heat (right).",
+ "license-plate-recognition": "License plates located and read as cars pass.",
+ "wafer-inspection": "Printed text becomes readable through the wafer once it is lit with SWIR light.",
+ "consumer-products": "Room lights switched off and on: the sensor image on the laptop, beside a phone camera.",
+ "night-vision": "Body pose tracked at night: stretching (top) and walking (bottom).",
+ "facial-recognition": "A face mesh following two people at once.",
+ "gesture-control": "Finger distance setting the volume (top) and the distance to each hand (bottom).",
+ "depth-sensing": "Two sets of glasses at different distances (left), with depth shown in color (right)."
 };
 const tools=uses.flatMap(c=>c.apps.map(([id,title,short,pic,text,list,demo,note])=>({id,title,short,pic,text,list,demo,note,cat:c})));
 const values=[['people','One SeeDevice','We appreciate, respect, and trust one another. We are stronger together, committing to team over individual success. We believe partnerships based on trust are the key to our success.','We are stronger together, committing to team over individual success.'],['target','Customer Orientation','We create value by deeply understanding our customers and delivering reliable, high-performance solutions.','We create value by deeply understanding our customers and delivering reliable solutions.'],['shield','Inclusion & Safety','We foster an inclusive, respectful, and safe environment where everyone can thrive.'],['layers','Truth & Transparency','We communicate openly, act with integrity, and build long-term trust with our customers, partners, and team.']];
@@ -725,22 +695,15 @@ const jobs={
 'Operations':[['HR Manager','7e071a840f223fb4'],['Executive Assistant','c164789c05d85615']]};
 const jobPlace='Frisco, TX',jobLink=k=>`https://www.indeed.com/cmp/Seedevice,-Inc./jobs?jk=${k}&start=0`;
 /* ---------------------------------------- */
-const clip=n=>`<span class="clip"><video src="vid/${n}.mp4" poster="img/clip-${n}.jpg" muted loop playsinline preload="none"></video></span>`;
+/* shape (width, height) of each video (>) and full picture (=) */
+const sizes={">cmos-qmos":[944,352],">detection-objects":[960,540],">detection-road":[800,510],">face-mesh":[758,448],">finger-vein":[268,196],">gesture":[512,374],">hand-distance":[522,374],">hand-vein":[656,374],">home-adas":[250,400],">home-thermal":[250,400],">license-plate":[500,360],">light-change":[350,268],">low-light":[450,460],">night-pose":[630,480],">night-walk":[630,480],">pylons":[450,400],">spo2":[560,560],">thermal":[1120,400],">wafer":[320,210],">xray-setup":[1120,630],">xray":[656,480],"=cgm-result":[994,476],"=cgm-method":[948,652],"=spo2-absorption":[493,391],"=depth-pair":[1120,812],"=cola-pair":[1120,404]},wh=k=>sizes[k]?`style="aspect-ratio:${sizes[k].join('/')}"`:'';
+const clip=n=>`<span class="clip"><video ${wh(">"+n)} src="vid/${n}.mp4" poster="img/clip-${n}.jpg" muted loop playsinline preload="none"></video></span>`;
 /* a picture entry may list several: >name is a video in vid/, =name is a full picture in img/, @name is a line drawing */
-const media=p=>p[0]=='@'?`<div class="draw" aria-hidden="true"><svg><use href="#${p.slice(1)}"/></svg></div>`:/^[>=]/.test(p)?p.split(' ').map(t=>t[0]=='='?`<img class="whole" src="img/${t.slice(1)}.jpg" alt="" loading="lazy">`:clip(t.replace('>',''))).join(''):`<img src="img/${p}.jpg" alt="">`;
-$('#tiles').innerHTML=fields.map(([id,t,,p])=>`<a href="#${id}"><span class="pic">${media(p)}</span><b>${t}</b></a>`).join('');
-$$('[data-lane]').forEach(e=>{const i=+e.dataset.lane,[id,t,l,,p,c,k]=fields[i];e.className='lane';e.innerHTML=`<div class="wrap" style="width:100%"><a href="#${id}"><div class="say2"><span class="no">0${i+1}</span><h2>${t}</h2><p>${l}</p><span class="go-to">Explore Applications ${arr}</span></div><figure class="${i?'fit':''}">${media(p)}<em>${k}</em><figcaption>${c}</figcaption></figure></a></div>`});
+const media=p=>p[0]=='@'?`<div class="draw" aria-hidden="true"><svg><use href="#${p.slice(1)}"/></svg></div>`:/^[>=]/.test(p)?p.split(' ').map(t=>t[0]=='='?`<img class="whole" ${wh(t)} src="img/${t.slice(1)}.jpg" alt="" loading="lazy">`:clip(t.replace('>',''))).join(''):`<img src="img/${p}.jpg" alt="">`;
+$$('[data-apps]').forEach(e=>e.innerHTML=apps.map(([i,t,p,to])=>`<a class="app" href="#${to}">${media(i)}<h3>${t} ${arr}</h3><p>${p}</p></a>`).join(''));
 {const n=news[HOME_NEWS];$('#fresh').href=n.url;$('#fresh').innerHTML=`<img src="img/${n.img}.jpg" alt=""><span><small>${n.date}</small><h3>${n.title}</h3><p>${n.text}</p><span class="go-to">Read More ${arr}</span></span>`}
-/* all applications: four fields, one screen each; choosing an application changes the picture */
-$('#uses').innerHTML=uses.map(u=>`<section class="screen use" id="row-${u.id}"><div class="wrap"><div><h2>${u.title}</h2><p>${u.sub}</p><div class="picks">${tools.filter(t=>t.cat==u).map(t=>`<div class="pick"><h3><button data-pick="${t.id}" aria-controls="say-${t.id}">${t.title}</button></h3><div id="say-${t.id}"><p>${t.short}</p>${t.note?`<p class="note">${t.note}</p>`:''}<details><summary>Read more</summary><p>${t.text}</p></details></div></div>`).join('')}</div></div><figure class="show"><div class="stage"></div><div class="under"><figcaption aria-live="polite"></figcaption><div class="thumbs"></div></div></figure></div></section>`).join('');
-function pick(id){const t=tools.find(x=>x.id==id),box=$('#row-'+t.cat.id);
- box.querySelectorAll('[data-pick]').forEach(b=>{const on=b.dataset.pick==id;b.setAttribute('aria-expanded',on);$('#say-'+b.dataset.pick).hidden=!on});
- const parts=t.pic.split(' '),kind=t.pic[0],l=parts.map((p,i)=>/^[>=]/.test(p)?p:kind+p),says=demos[id];
- box.querySelector('.thumbs').innerHTML=l.length<2?'':l.map((p,i)=>`<button data-part="${i}" aria-label="${says[i].replace(/"/g,'&quot;')}"><img src="img/${p[0]=='>'?'clip-':''}${p.slice(1)}.jpg" alt=""></button>`).join('');
- const part=i=>{box.querySelectorAll('.stage video').forEach(v=>seen.unobserve(v));box.querySelector('.stage').innerHTML=media(l[i]);box.querySelectorAll('.stage>img').forEach(m=>m.alt=says[i]);
-  box.querySelector('figcaption').textContent=says[i];box.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.part==i));watch(box.querySelector('.stage'))};
- box.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>part(+b.dataset.part));part(0)}
-$('#uses').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)pick(b.dataset.pick)});
+$('#jump').innerHTML=uses.map(u=>`<a href="#${u.id}">${u.title}</a>`).join('');
+$('#uses').innerHTML=uses.map((u,i)=>`<div class="field" id="row-${u.id}"><div class="wrap"><div class="name"><svg class="ico"><use href="#${u.icon}"/></svg><div><b>0${i+1}</b><h2>${u.title}</h2><p class="sub">${u.sub}</p></div></div><p class="txt">${u.text}</p></div></div><div class="wrap">${tools.filter(t=>t.cat==u).map(t=>`<article class="tool" id="row-${t.id}"><figure>${media(t.pic)}<figcaption>${demos[t.id]||'Illustration only, not sensor output. Demo to be added: '+t.demo}</figcaption></figure><div class="say"><h3>${t.title}</h3><p class="short">${t.short}</p><p>${t.text}</p>${t.note?`<p class="note">${t.note}</p>`:''}${t.list.length?`<ul aria-label="Where it can be used">${t.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></article>`).join('')}</div>`).join('');
 $$('[data-values]').forEach(e=>e.innerHTML=values.map(([i,t,l,s])=>`<div><svg class="ico"><use href="#${i}"/></svg><h3>${t}</h3><p>${e.dataset.values=='short'&&s||l}</p></div>`).join(''));
 $('#job-list').innerHTML=Object.entries(jobs).map(([g,l])=>`<h3 class="team">${g}</h3>${l.map(([t,k])=>`<a class="job" href="${jobLink(k)}" target="_blank" rel="noopener"><h4>${t}</h4><span>${jobPlace}</span><span class="go">Apply on Indeed ${arr}</span></a>`).join('')}`).join('');
 const none='<p>No matching articles. Try another word or choose All.</p>';
@@ -766,12 +729,11 @@ filter('blog',blog,['SWIR','Sensor','Imaging','AR/VR','LiDAR','CMOS','Surveillan
 const opens={xray:1.4};
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const seen=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{if(on&&!calm.matches)v.play().catch(()=>{});else if(!on)v.pause()}),{threshold:.25});
-const watch=box=>box.querySelectorAll('.clip video').forEach(v=>{v.muted=true;v.onloadedmetadata=()=>{const t=opens[v.src.split('/').pop().slice(0,-4)];if(t)v.currentTime=t};seen.observe(v)});
-uses.forEach(u=>pick(tools.find(t=>t.cat==u).id));watch(document);
+$$('.clip video').forEach(v=>{v.muted=true;v.onloadedmetadata=()=>{const t=opens[v.src.split('/').pop().slice(0,-4)];if(t)v.currentTime=t};seen.observe(v)});
 
 /* pages */
-const spots={...Object.fromEntries([...uses,...tools].map(u=>[u.id,['all-applications','#row-'+(u.cat?u.cat.id:u.id),u.cat&&u.id]])),positions:['careers','#jobs']};
-const pages=['home','about','applications','all-applications','technology','news','blog','careers','contact'];
+const spots={...Object.fromEntries([...uses,...tools].map(u=>[u.id,['applications','#row-'+u.id]])),positions:['careers','#jobs']};
+const pages=['home','about','applications','technology','news','blog','careers','contact'];
 let texts;
 const loadTexts=()=>texts??=fetch('posts.json').then(x=>{if(!x.ok)throw 0;return x.json()}).catch(e=>{texts=null;throw e});
 /* pictures load from the address in posts.json; where one cannot load, a link to it is shown */
@@ -788,14 +750,13 @@ function blogPage(b){const i=blog.indexOf(b),p=blog[i-1],n=blog[i+1];
 function detail(id){
  const b=blog.find(x=>x.id==id);if(b){blogPage(b);return 'blog'}}
 function show(focus){
- const h=location.hash.slice(1),spot=spots[h];let page=spot?spot[0]:pages.includes(h)?h:'home',tab=page=='technology'||page=='all-applications'?'applications':page;
+ const h=location.hash.slice(1),spot=spots[h];let page=spot?spot[0]:pages.includes(h)?h:'home',tab=page=='technology'?'applications':page;
  const d=detail(h);if(d){page='detail';tab=d}
- document.documentElement.classList.toggle('snap',['home','about','applications','all-applications'].includes(page));
+ document.documentElement.classList.toggle('snap',['home'].includes(page));
  $$('[data-page]').forEach(p=>p.hidden=p.dataset.page!=page);
  $$('nav a').forEach(a=>a.hash=='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  closeMenu();if($('#search').open)$('#search').close();
  if(focus)$('#main').focus({preventScroll:true});
- if(spot?.[2])pick(spot[2]);
  if(spot)scrollTo(0,$(spot[1]).getBoundingClientRect().top+scrollY-$("header").getBoundingClientRect().height);else scrollTo(0,0)}
 function closeMenu(){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
 addEventListener('hashchange',()=>show(true));
@@ -829,7 +790,7 @@ $('#mail').addEventListener('submit',async e=>{e.preventDefault();$('#sent').rep
  b.disabled=false});
 
 /* site search */
-const index=[...pages.map(p=>['#'+p,p=='all-applications'?'All applications':p[0].toUpperCase()+p.slice(1),'Page']),...uses.map(u=>['#'+u.id,u.title,'Applications']),...tools.map(t=>['#'+t.id,t.title,t.cat.title]),...news.map(n=>[n.url,n.title,'News']),...blog.map(b=>['#'+b.id,b.title,'Blog']),...Object.values(jobs).flat().map(j=>['#positions',j[0],'Careers'])];
+const index=[...pages.map(p=>['#'+p,p[0].toUpperCase()+p.slice(1),'Page']),...uses.map(u=>['#'+u.id,u.title,'Applications']),...tools.map(t=>['#'+t.id,t.title,t.cat.title]),...news.map(n=>[n.url,n.title,'News']),...blog.map(b=>['#'+b.id,b.title,'Blog']),...Object.values(jobs).flat().map(j=>['#positions',j[0],'Careers'])];
 const hits=()=>{const q=$('#site-find').value.trim().toLowerCase(),l=q?index.filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(q)):[];$('#hits').innerHTML=l.map(x=>`<a href="${x[0]}"${x[0][0]=='#'?'':' target="_blank" rel="noopener"'}>${x[1]}<small>${x[2]}</small></a>`).join('')||(q?'<p style="padding:16px 4px 0">No results. Try another word.</p>':'')};
 $('#site-find').addEventListener('input',hits);
 $('#open-search').addEventListener('click',()=>{$('#site-find').value='';hits();$('#search').showModal()});
