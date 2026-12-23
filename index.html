@@ -476,7 +476,7 @@ header.asis .btn .arr{display:none}
 #uses .frame{aspect-ratio:16/9;background:#000;overflow:hidden}#uses .frame>*,#uses .frame video{display:block;width:100%;height:100%;max-width:none!important;margin:0!important;aspect-ratio:auto!important;object-fit:contain;border:0;border-radius:0;background:none}
 #uses .under{display:flex;align-items:center;gap:16px;min-height:48px;margin-top:6px}#uses .under figcaption{flex:1;margin:0;font-size:var(--t5)}
 /* two thin lines: how many pictures there are, and how soon the next one comes; they can still be pressed */
-#uses .picks{display:flex;gap:8px}#uses .picks button{width:44px;height:44px;padding:0;border:0;background:none;display:grid;align-items:center}#uses .picks i{display:block;height:3px;background:#2f3b4f;overflow:hidden}#uses .picks button:hover i{background:#56657e}#uses .picks i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}#uses .picks button[aria-pressed=true] i::after{transform:none}#uses .turning .picks button[aria-pressed=true] i::after{animation:fill 6s linear}@keyframes fill{from{transform:scaleX(0)}}
+#uses .picks{display:flex;gap:8px}#uses .picks button{width:44px;height:44px;padding:0;border:0;background:none;display:grid;align-items:center}#uses .picks i{display:block;height:3px;background:#2f3b4f;overflow:hidden}#uses .picks button:hover i{background:#56657e}#uses .picks i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}#uses .picks button[aria-pressed=true] i::after{transform:none}#uses .turning .picks button[aria-pressed=true] i::after{animation:fill 5s linear}@keyframes fill{from{transform:scaleX(0)}}
 #uses .many .frame{cursor:pointer}
 #uses .say{position:static!important;align-self:center!important;gap:10px;padding-bottom:50px}#uses .say h3{font-size:var(--t3)}#uses .say p{font-size:var(--t4)}#uses .say .note{font-size:var(--t5);background:none;border-left:2px solid var(--mid);border-radius:0;padding:2px 0 2px 16px}
 
@@ -737,18 +737,21 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const seen=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{if(on&&!calm.matches)v.play().catch(()=>{});else if(!on)v.pause()}),{threshold:.25});
 const ready=v=>{v.muted=true;v.onloadedmetadata=()=>{const t=opens[v.src.split('/').pop().slice(0,-4)];if(t)v.currentTime=t}};
 $$('.app .clip video').forEach(v=>{ready(v);seen.observe(v)});
-/* on the Applications page only the item in the middle of the window moves; one with two pictures moves on to the next by itself,
-   until the visitor presses the picture or a line. Nothing moves for people who prefer reduced motion. */
-const TURN=6000;let now=null,clock;
-const run=()=>{clearTimeout(clock);if(!now||calm.matches)return;now.row.classList.toggle('turning',now.n>1&&!now.held);now.row.querySelector('video')?.play().catch(()=>{});
- if(now.n>1&&!now.held)clock=setTimeout(()=>part(now,(now.i+1)%now.n),TURN)};
-const middle=new IntersectionObserver(l=>l.forEach(({target:f,isIntersecting:on})=>{const x=items.get(f);if(on){now=x;run()}else{f.querySelector('video')?.pause();x.row.classList.remove('turning');if(now==x){now=null;clearTimeout(clock)}}}),{rootMargin:'-49% 0px -49% 0px'});
-const items=new Map();
+/* on the Applications page every item in view that has two pictures keeps turning by itself; pressing the picture or a line only
+   changes it sooner. Only the video nearest the middle of the window plays. With reduced motion, stills turn and videos stay still. */
+const TURN=5000,items=[];let live=null;
+const play=()=>{if(live&&!calm.matches)live.row.querySelector('video')?.play().catch(()=>{})};
+const turn=x=>{clearTimeout(x.clock);x.row.classList.remove('turning');if(!x.seen||x.n<2)return;void x.row.offsetWidth;x.row.classList.add('turning');x.clock=setTimeout(()=>part(x,(x.i+1)%x.n),TURN)};
 function part(x,i){const {t,row}=x,p=t.pic.split(' '),pic=/^[>=]/.test(p[i])?p[i]:t.pic[0]+p[i],says=demos[t.id][i];x.i=i;
  row.querySelector('.frame').innerHTML=media(pic);row.querySelector('figcaption').textContent=says;row.querySelectorAll('.frame>img').forEach(m=>m.alt=says);
- row.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.part==i));row.querySelectorAll('video').forEach(ready);if(now==x)run()}
-tools.forEach(t=>{const row=$('#row-'+t.id),x={t,row,n:t.pic.split(' ').length,i:0,held:false};items.set(row.querySelector('.frame'),x);part(x,0);if(x.n>1){row.classList.add('many');row.querySelector('.frame').onclick=()=>{x.held=true;row.classList.remove('turning');part(x,(x.i+1)%x.n)}}middle.observe(row.querySelector('.frame'));
- row.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{x.held=true;row.classList.remove('turning');part(x,+b.dataset.part)})});
+ row.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.part==i));row.querySelectorAll('video').forEach(ready);turn(x);if(live==x)play()}
+function survey(){let best=null,d=innerHeight*.6;for(const x of items){const b=x.frame.getBoundingClientRect(),m=Math.abs(b.top+b.height/2-innerHeight/2),seen=b.height>0&&b.top+b.height/2>0&&b.top+b.height/2<innerHeight;
+  if(b.height&&m<d){d=m;best=x}if(seen!=x.seen){x.seen=seen;turn(x)}}
+ if(best!=live){live?.row.querySelector('video')?.pause();live=best;play()}}
+let due=0;const look=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;survey()})};
+addEventListener('scroll',look,{passive:true});addEventListener('resize',look);addEventListener('hashchange',look);
+tools.forEach(t=>{const row=$('#row-'+t.id),x={t,row,frame:row.querySelector('.frame'),n:t.pic.split(' ').length,i:0};items.push(x);part(x,0);
+ if(x.n>1){row.classList.add('many');x.frame.onclick=()=>part(x,(x.i+1)%x.n)}row.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>part(x,+b.dataset.part))});look();
 
 /* pages */
 const spots={...Object.fromEntries([...uses,...tools].map(u=>[u.id,['applications','#row-'+u.id]])),positions:['careers','#jobs'],technology:['home','#row-qmos']};
