@@ -468,6 +468,10 @@ header.asis .btn .arr{display:none}
 /* narrow windows: more room for the words, less for the picture */
 .wafer>.wrap{padding-block:32px}.traits{margin-top:28px}
 @media(min-width:700px) and (max-width:1023px){.lead-in .intro{max-width:46%}.lead-in>.scene{width:66%}.lead-in .intro>p:not(.kick),.wafer p:not(.kick){font-size:var(--t4)}.wafer>.scene{width:46%}.wafer .wrap>div{margin-left:46%}}
+/* Home: the three traits sit at the foot of the first window, and Applications is only as tall as its pictures */
+.lead-in>.wrap{margin-block:0;height:100%}
+.across.screen{min-height:0;border-top:1px solid #1c2736;padding-block:56px}.across .wrap{padding-block:0}
+@media(max-width:699px){.across.screen{padding-block:40px}}
 </style>
 </head>
 <body>
@@ -730,7 +734,6 @@ function detail(id){
 function show(focus){
  const h=location.hash.slice(1),spot=spots[h];let page=spot?spot[0]:pages.includes(h)?h:'home',tab=page;
  const d=detail(h);if(d){page='detail';tab=d}
- document.documentElement.classList.toggle('snap',['home'].includes(page));
  $$('[data-page]').forEach(p=>p.hidden=p.dataset.page!=page);
  $$('nav a').forEach(a=>a.hash=='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  closeMenu();if($('#search').open)$('#search').close();
