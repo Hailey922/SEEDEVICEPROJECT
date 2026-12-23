@@ -474,10 +474,10 @@ header.asis .btn .arr{display:none}
 #uses .field{background:none;border:0;border-top:1px solid var(--line)}#uses .field .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;padding-block:72px 28px;align-items:start}#uses .field .txt{font-size:var(--t4)}
 #uses .tool{gap:28px 64px;padding-block:32px;border:0}
 #uses .frame{aspect-ratio:16/9;background:#000;overflow:hidden}#uses .frame>*,#uses .frame video{display:block;width:100%;height:100%;max-width:none!important;margin:0!important;aspect-ratio:auto!important;object-fit:contain;border:0;border-radius:0;background:none}
-#uses .under{display:flex;align-items:center;gap:16px;min-height:44px;margin-top:6px}#uses .under figcaption{flex:1;margin:0;font-size:var(--t5)}
+#uses .under{display:flex;align-items:center;gap:16px;min-height:48px;margin-top:6px}#uses .under figcaption{flex:1;margin:0;font-size:var(--t5)}
 #uses .picks{display:flex}#uses .picks button{width:44px;height:44px;border:0;background:none;color:#93a0b4;font-size:var(--t5);font-weight:600}#uses .picks button:hover{color:#fff}#uses .picks button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px var(--mid)}
 #uses .say{position:static!important;align-self:center!important;gap:10px;padding-bottom:50px}#uses .say h3{font-size:var(--t3)}#uses .say p{font-size:var(--t4)}#uses .say .note{font-size:var(--t5);background:none;border-left:2px solid var(--mid);border-radius:0;padding:2px 0 2px 16px}
-#uses summary{cursor:pointer;list-style:none;width:max-content;color:var(--blue);font-size:var(--t5);font-weight:600;padding:10px 0}#uses summary::-webkit-details-marker{display:none}#uses summary:hover{text-decoration:underline}#uses details p+p{margin-top:10px;color:#93a0b4;font-size:var(--t5)}
+
 @media(max-width:699px){#uses .field .wrap,#uses .tool{grid-template-columns:minmax(0,1fr)}#uses .field .wrap{padding-block:48px 12px}#uses .tool{padding-block:24px;gap:12px}#uses .say{padding-bottom:12px}}
 </style>
 </head>
@@ -690,7 +690,24 @@ const clip=n=>`<span class="clip"><video ${wh(">"+n)} src="vid/${n}.mp4" poster=
 const media=p=>p[0]=='@'?`<div class="draw" aria-hidden="true"><svg><use href="#${p.slice(1)}"/></svg></div>`:/^[>=]/.test(p)?p.split(' ').map(t=>t[0]=='='?`<img class="whole" ${wh(t)} src="img/${t.slice(1)}.jpg" alt="" loading="lazy">`:clip(t.replace('>',''))).join(''):`<img src="img/${p}.jpg" alt="">`;
 $$('[data-apps]').forEach(e=>e.innerHTML=apps.map(([i,t,p,to])=>`<a class="app" href="#${to}">${media(i)}<h3>${t} ${arr}</h3><p>${p}</p></a>`).join(''));
 $('#jump').innerHTML=uses.map(u=>`<a href="#${u.id}">${u.title}</a>`).join('');
-$('#uses').innerHTML=uses.map(u=>`<div class="field" id="row-${u.id}"><div class="wrap"><h2>${u.title}</h2><p class="txt">${u.text}</p></div></div><div class="wrap">${tools.filter(t=>t.cat==u).map(t=>{const l=t.pic.split(' ');return `<article class="tool" id="row-${t.id}"><figure><div class="frame"></div><div class="under"><figcaption></figcaption>${l.length>1?`<div class="picks">${l.map((x,i)=>`<button data-part="${i}" aria-label="${demos[t.id][i].replace(/"/g,'&quot;')}">${i+1}</button>`).join('')}</div>`:''}</div></figure><div class="say"><h3>${t.title}</h3><p>${t.short}</p>${t.note?`<p class="note">${t.note}</p>`:''}<details><summary>Read more</summary><p>${t.text}</p>${t.list.length?`<p>Uses: ${t.list.join(', ')}</p>`:''}</details></div></article>`}).join('')}</div>`).join('');
+/* the text shown for each application; the longer descriptions in the list above are kept for reference and not shown */
+const briefs={
+ "vein-mapping":"Aims for clearer vein patterns under varied lighting and across skin conditions, for access control and identity checks.",
+ "glucose-monitoring":"Follows glucose trends from near-infrared light passing through the finger, without a needle.",
+ "x-ray-imaging":"Detects X-rays without a separate scintillator, and is designed to work with lower X-ray exposure.",
+ "pulse-oximeter":"Compares how blood absorbs light at 640 nm and 1050 nm to indicate oxygen saturation.",
+ "object-detection":"High dynamic range helps detect people, vehicles, road signs, and obstacles, indoors and outdoors.",
+ "perceptive-vision":"Integration times on the order of nanoseconds minimize motion blur, so fast and thin objects stay clear.",
+ "depth-sensing":"Brings SWIR-based depth sensing to a Silicon-CMOS sensor, for facial recognition, motion detection, and robots.",
+ "license-plate-recognition":"Picks out the letters and numbers on a license plate quickly and accurately.",
+ "temperature-monitoring":"Detects infrared signals from an object to gather temperature information the eye cannot see.",
+ "machine-vision":"SWIR passes through some opaque materials and reveals what is inside, for non-destructive inspection.",
+ "wafer-inspection":"SWIR passes through the wafer and helps reveal defects inside it, for sorting and quality control.",
+ "consumer-products":"Low-light photography and biometric authentication, with the potential to combine both in one compact chip.",
+ "night-vision":"High near-infrared sensitivity detects a person’s posture and movement in the dark.",
+ "facial-recognition":"3D facial recognition for monitoring drivers and passengers, and for XR environments.",
+ "gesture-control":"Tracks hands and measures their distance, for virtual reality, surgical assistance, and touch-free control."};
+$('#uses').innerHTML=uses.map(u=>`<div class="field" id="row-${u.id}"><div class="wrap"><h2>${u.title}</h2><p class="txt">${u.text}</p></div></div><div class="wrap">${tools.filter(t=>t.cat==u).map(t=>{const l=t.pic.split(' ');return `<article class="tool" id="row-${t.id}"><figure><div class="frame"></div><div class="under"><figcaption></figcaption>${l.length>1?`<div class="picks">${l.map((x,i)=>`<button data-part="${i}" aria-label="${demos[t.id][i].replace(/"/g,'&quot;')}">${i+1}</button>`).join('')}</div>`:''}</div></figure><div class="say"><h3>${t.title}</h3><p>${briefs[t.id]}</p>${t.note?`<p class="note">${t.note}</p>`:''}</div></article>`}).join('')}</div>`).join('');
 $$('[data-values]').forEach(e=>e.innerHTML=values.map(([i,t,l,s])=>`<div><svg class="ico"><use href="#${i}"/></svg><h3>${t}</h3><p>${e.dataset.values=='short'&&s||l}</p></div>`).join(''));
 $('#job-list').innerHTML=Object.entries(jobs).map(([g,l])=>`<h3 class="team">${g}</h3>${l.map(([t,k])=>`<a class="job" href="${jobLink(k)}" target="_blank" rel="noopener"><h4>${t}</h4><span>${jobPlace}</span><span class="go">Apply on Indeed ${arr}</span></a>`).join('')}`).join('');
 const none='<p>No matching articles. Try another word or choose All.</p>';
@@ -712,19 +729,24 @@ filter('news',news,['Press Releases','Company News','Awards','Events & Exhibitio
 filter('blog',blog,['SWIR','Sensor','Imaging','AR/VR','LiDAR','CMOS','Surveillance','Smart City','Biometrics','Security','X-Ray','Silicon Inspection','Santa Tracking'],x=>x.tags,drawBlog);
 
 /* demo clips play only while on screen, and stay still for people who prefer reduced motion */
-/* clips that begin on a black screen open at this second instead */
-const opens={xray:1.4};
+/* clips that begin dark open at this second instead */
+const opens={xray:2,'detection-road':1,'license-plate':1,'hand-vein':3,wafer:3.2};
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const seen=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{if(on&&!calm.matches)v.play().catch(()=>{});else if(!on)v.pause()}),{threshold:.25});
 const ready=v=>{v.muted=true;v.onloadedmetadata=()=>{const t=opens[v.src.split('/').pop().slice(0,-4)];if(t)v.currentTime=t}};
 $$('.app .clip video').forEach(v=>{ready(v);seen.observe(v)});
-/* on the Applications page only the video in the middle of the window moves */
-const middle=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{if(on&&!calm.matches)v.play().catch(()=>{});else v.pause()}),{rootMargin:'-49% 0px -49% 0px'});
-function part(t,i){const row=$('#row-'+t.id),p=t.pic.split(' '),x=/^[>=]/.test(p[i])?p[i]:t.pic[0]+p[i];
- row.querySelectorAll('video').forEach(v=>middle.unobserve(v));row.querySelector('.frame').innerHTML=media(x);row.querySelector('figcaption').textContent=demos[t.id][i];
- row.querySelectorAll('.frame>img').forEach(m=>m.alt=demos[t.id][i]);row.querySelectorAll('[data-part]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.part==i);b.onclick=()=>part(t,+b.dataset.part)});
- row.querySelectorAll('video').forEach(v=>{ready(v);middle.observe(v)})}
-tools.forEach(t=>part(t,0));
+/* on the Applications page only the item in the middle of the window moves; one with two pictures moves on to the next by itself,
+   until the visitor picks one. Nothing moves for people who prefer reduced motion. */
+const TURN=6000;let now=null,clock;
+const run=()=>{clearTimeout(clock);if(!now||calm.matches)return;now.row.querySelector('video')?.play().catch(()=>{});
+ if(now.n>1&&!now.held)clock=setTimeout(()=>part(now,(now.i+1)%now.n),TURN)};
+const middle=new IntersectionObserver(l=>l.forEach(({target:f,isIntersecting:on})=>{const x=items.get(f);if(on){now=x;run()}else{f.querySelector('video')?.pause();if(now==x){now=null;clearTimeout(clock)}}}),{rootMargin:'-49% 0px -49% 0px'});
+const items=new Map();
+function part(x,i){const {t,row}=x,p=t.pic.split(' '),pic=/^[>=]/.test(p[i])?p[i]:t.pic[0]+p[i],says=demos[t.id][i];x.i=i;
+ row.querySelector('.frame').innerHTML=media(pic);row.querySelector('figcaption').textContent=says;row.querySelectorAll('.frame>img').forEach(m=>m.alt=says);
+ row.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.part==i));row.querySelectorAll('video').forEach(ready);if(now==x)run()}
+tools.forEach(t=>{const row=$('#row-'+t.id),x={t,row,n:t.pic.split(' ').length,i:0,held:false};items.set(row.querySelector('.frame'),x);part(x,0);middle.observe(row.querySelector('.frame'));
+ row.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{x.held=true;part(x,+b.dataset.part)})});
 
 /* pages */
 const spots={...Object.fromEntries([...uses,...tools].map(u=>[u.id,['applications','#row-'+u.id]])),positions:['careers','#jobs'],technology:['home','#row-qmos']};
