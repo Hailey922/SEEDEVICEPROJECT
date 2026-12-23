@@ -451,16 +451,12 @@ header.asis .btn .arr{display:none}
 .lead-in>.wrap{display:grid;grid-template-rows:1fr auto}
 .intro{align-self:center;display:grid;gap:18px;max-width:620px}.intro>p:not(.kick){font-size:var(--t3);max-width:25em}.intro .row{gap:20px 44px;align-items:center;margin-top:8px}.intro h1 i{font-style:normal;color:#7f8ba0}
 .traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(14px,calc(3*var(--vh)),30px)}.traits>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 22px;align-items:center;padding:4px 20px 4px 44px;border-left:1px solid #2b3648}.traits>div:first-child{border:0;padding-left:0}.traits .ico{grid-row:1/3;stroke:#e4eaf3;width:42px;height:42px}.traits p{font-size:var(--t5)}
-/* two bands share one window exactly */
-.pair{min-height:var(--full);scroll-snap-align:start;display:grid;grid-template-rows:repeat(2,minmax(0,1fr))}.pair>*{border-top:1px solid #1c2736;display:grid;align-items:center;min-height:calc(var(--full)/2)}
-.pair.end{min-height:calc(var(--full) - var(--foot));grid-template-rows:minmax(0,1fr) auto}.pair.end>*{min-height:0}
 .wafer>.scene{left:0;top:0;width:56%;height:100%;transform:scaleX(-1);object-position:88% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
 .wafer .wrap>div{margin-left:56%;display:grid;gap:14px;justify-items:start}.wafer p:not(.kick){font-size:var(--t3);text-wrap:balance}
 .across .wrap{width:100%;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center;padding-block:24px}.across .kick{margin-bottom:14px}.across .go-to{margin-top:22px}.across .app video,.across .app img{aspect-ratio:auto!important;height:calc(var(--full) - 270px);max-height:440px;border-radius:2px}.across .app h3 .arr{flex:none}.across .app:hover h3{color:var(--sky)}
 .newest .wrap{width:100%;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:center;justify-content:space-between;padding-block:36px}.newest .wrap>div{display:grid;gap:12px;justify-items:start}
 @media(max-width:699px){.newest .wrap{padding-block:40px}.night header.asis .btn{padding:0 8px;font-size:var(--t5)}.night header.asis nav{background:var(--night);border-color:#1c2736}.night header.asis #open-search{order:0}
 .lead-in>.scene{width:100%;height:46%;top:auto;bottom:150px;opacity:.95;-webkit-mask:linear-gradient(transparent,#000 40%,#000 75%,transparent);mask:linear-gradient(transparent,#000 40%,#000 75%,transparent)}.lead-in .intro{align-self:start;padding-top:12px}.lead-in>.wrap{grid-template-rows:auto 230px auto}.traits{grid-row:3;grid-template-columns:minmax(0,1fr);gap:16px}.traits>div{border:0;padding:0}
-.pair{grid-template-rows:auto auto}.pair>*,.pair.end>*{min-height:0}.across .app video,.across .app img{height:220px}.wafer>.wrap.wrap{padding-block:200px 40px}.wafer>.scene{width:100%;height:230px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.wafer .wrap>div{margin:0}
 .across .wrap{grid-template-columns:minmax(0,1fr);gap:24px}.across .wrap{padding-block:40px}
 }
 .night .asis .field{background:#0a1220;border-block:1px solid var(--line)}.night .asis .say li{background:#17233a}.night .asis .tool figcaption{color:#93a0b4}.night .asis .jump a{border-color:#3a475b}.night .asis .cta{background:#0a1424 linear-gradient(115deg,#081226 55%,#1b3a6b 78%,#0a1424)}
@@ -468,6 +464,8 @@ header.asis .btn .arr{display:none}
 /* narrow windows: more room for the words, less for the picture */
 .wafer>.wrap{padding-block:32px}.traits{margin-top:28px}
 @media(min-width:700px) and (max-width:1023px){.lead-in .intro{max-width:46%}.lead-in>.scene{width:66%}.lead-in .intro>p:not(.kick),.wafer p:not(.kick){font-size:var(--t4)}.wafer>.scene{width:46%}.wafer .wrap>div{margin-left:46%}}
+.wafer,.newest{border-top:1px solid #1c2736;display:grid;align-items:center}.wafer{min-height:400px}
+@media(max-width:699px){.across .app video,.across .app img{height:220px}.wafer{min-height:0}.wafer>.wrap.wrap{padding-block:200px 40px}.wafer>.scene{width:100%;height:230px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.wafer .wrap>div{margin:0}}
 /* Home: the three traits sit at the foot of the first window, and Applications is only as tall as its pictures */
 .lead-in>.wrap{margin-block:0;height:100%}
 .across.screen{min-height:0;border-top:1px solid #1c2736;padding-block:56px}.across .wrap{padding-block:0}
@@ -510,11 +508,9 @@ header.asis .btn .arr{display:none}
 <section class="screen lead-in"><img class="scene" src="img/dark-chip.jpg" alt="Silicon-CMOS SWIR image sensor chip"><div class="wrap"><div class="intro"><p class="kick">Imaging beyond vision</p><h1>Next&#8209;Generation Image Sensor Technology</h1><p>We design and develop high-performance SWIR image sensors that capture what the human eye cannot see.</p>
 <div class="row"><a class="box" href="#applications">Explore Applications <svg class="arr"><use href="#a"/></svg></a><a class="go-to" href="#about">About SeeDevice <svg class="arr"><use href="#a"/></svg></a></div></div>
 <div class="traits"><div><svg class="ico"><use href="#layers"/></svg><h3>Innovation</h3><p>New sensing possibilities</p></div><div><svg class="ico"><use href="#chip"/></svg><h3>Technology</h3><p>Advanced CMOS sensor design</p></div><div><svg class="ico"><use href="#cube"/></svg><h3>Development</h3><p>From concept to real products</p></div></div></div></section>
-<section class="screen across"><div class="wrap"><div><p class="kick">Applications</p><h2>SWIR Imaging Across Industries</h2><a class="go-to" href="#applications">Explore Applications <svg class="arr"><use href="#a"/></svg></a></div><div class="apps" data-apps></div></div></section>
-<div class="pair end">
 <section class="wafer" id="row-qmos"><img class="scene" src="img/dark-wafer.jpg" alt="Silicon wafer"><div class="wrap"><div><p class="kick">Our technology</p><h2>QMOS™: quantum effect CMOS</h2><p>QMOS™ applies plasmonics and quantum tunneling to standard silicon CMOS image sensors, so one affordable chip can detect short-wave infrared light as well as visible light.</p></div></div></section>
+<section class="screen across"><div class="wrap"><div><p class="kick">Applications</p><h2>SWIR Imaging Across Industries</h2><a class="go-to" href="#applications">Explore Applications <svg class="arr"><use href="#a"/></svg></a></div><div class="apps" data-apps></div></div></section>
 <section class="newest"><div class="wrap"><div><p class="kick">What’s new</p><h2>Latest Updates</h2><p>See the latest news and insights from SeeDevice.</p></div><a class="box" href="#news">View News <svg class="arr"><use href="#a"/></svg></a></div></section>
-</div>
 </div>
 
 <div data-page="about" class="asis" hidden>
