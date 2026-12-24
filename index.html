@@ -510,6 +510,21 @@ header.asis .btn .arr{display:none}
 .asis .chip{transition:background-color .25s,color .25s,border-color .25s}
 @media(max-width:699px){.night header.asis nav a{background:none}}
 @media print{.rv,.scan>*{opacity:1!important;transform:none!important;clip-path:none!important}}
+
+/* ---------- every window size: the Home title always breaks into the same three lines, and between phone and laptop
+   (700 to 899px) rows of four become two or three so that nothing is squeezed ---------- */
+.lead-in h1{max-width:9.2em}
+.across .app video,.across .app img{min-height:240px}
+.night header.asis nav a{flex:none;white-space:nowrap}
+@media(min-width:700px) and (max-width:899px){
+.night header.asis nav{gap:22px}.night header.asis .btn{padding-left:0}.night header.asis .wrap{gap:20px}
+.across .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.across .wrap>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}.across .wrap>div:first-child .kick{grid-column:1/-1}.across .app video,.across .app img{height:auto;aspect-ratio:482/771!important}
+.night .asis .post .meta{flex-wrap:wrap;gap:2px 12px}.night .asis .post .meta span{white-space:nowrap}
+.night .asis .news{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.night .asis .item{grid-template-columns:104px minmax(0,1fr);gap:16px}.night .asis .item>.arr{display:none}.night .asis .item .meta{white-space:nowrap}
+.night .asis .posts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.night .asis .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 0}.night .asis .four>div:nth-child(odd){padding-left:0;border:0}
+.night .asis .proof{grid-template-columns:minmax(0,1fr);gap:48px}.night .asis .proof .logos{margin-top:26px}
+}
 </style>
 </head>
 <body>
